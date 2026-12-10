@@ -166,21 +166,21 @@ footer a{color:var(--muted)}
   <div class="term" role="img" aria-label="Terminal: onduty finds that the OOM killer took nginx down, cites the evidence and suggests next steps">
     <div class="term-bar"><i></i><i></i><i></i><span>root@web1 · sat 03:12</span></div>
 <div class="term-body"><span class="p">$</span> <span class="w">onduty diagnose</span>
-web1 · AlmaLinux 9 · up 3d4h · 2 CPUs
+web1 · AlmaLinux 9 · 2 CPUs
 
-<span class="w">2 problems found</span>: 2 critical
+2 problems found: 2 critical
 
-<span class="crit">1. CRITICAL</span> OOM killer fired 4 times
-   memory.max 64M reached           <span class="acc">[E1]</span>
-<span class="crit">2. CRITICAL</span> nginx installed, not running
-   no nginx process found           <span class="acc">[E2]</span>
+<span class="crit">1. CRITICAL</span> Process killed by the OOM killer
+   fired 4 time(s), memory limit 64M  <span class="acc">[E1]</span>
+<span class="crit">2. CRITICAL</span> Service installed but not running
+   no process named nginx is running  <span class="acc">[E2]</span>
 
-<span class="w">Verdict:</span> the OOM kills most likely took
-nginx down. Restarting it under the same
-limit will probably get it killed again.
+<span class="w">AI summary:</span> nginx is down and the OOM
+kills may be the cause. Restarting it under
+the same limit will probably get it killed.
 
-<span class="p">Next steps (onduty ran none of these):</span>
-  ps aux --sort=-rss | head
+<span class="p">Next steps (suggestions; nothing was run)</span>
+  ps aux --sort=-rss | head -15
   cat /sys/fs/cgroup/memory.current
 
 <span class="ok">●</span> read-only · secrets masked</div>
@@ -194,7 +194,7 @@ limit will probably get it killed again.
     <h2 id="get-title">Three answers, every time.</h2>
     <p class="lead">Not a dashboard. Not a wall of metrics. A short report that answers the questions you actually have when something is broken.</p>
     <div class="three">
-      <div class="card"><span class="big">What?</span><h3>What's wrong, ranked</h3><p>Each problem gets a severity and a plain-English title: "nginx installed but not running", "/var/log will be full in 12 minutes", "fail2ban banned your own IP".</p></div>
+      <div class="card"><span class="big">What?</span><h3>What's wrong, ranked</h3><p>Each problem gets a severity and a plain-English title: "nginx installed but not running", "/data will be full in about 17 minutes", "fail2ban banned your own IP".</p></div>
       <div class="card"><span class="big">Why?</span><h3>The evidence behind it</h3><p>Every finding cites the exact command or log line it came from, tagged [E1], [E2]. You can check it yourself in seconds. No evidence, no claim.</p></div>
       <div class="card"><span class="big">Now?</span><h3>What to do next</h3><p>Concrete commands to confirm and fix it, in the right order. onduty suggests them; it never runs them for you.</p></div>
     </div>
@@ -223,7 +223,7 @@ limit will probably get it killed again.
           <div class="term-bar"><i></i><i></i><i></i><span id="scn-host"></span></div>
           <div class="term-body" id="scn-out"></div>
         </div>
-        <p class="note">Output shortened for this page: real reports include the full evidence excerpts and, with an API key, the AI summary.</p>
+        <p class="note">Real onduty output from the test scenarios, shortened to fit: reports include the full evidence and a "Limited visibility" section.</p>
       </div>
     </div>
   </div>
@@ -303,7 +303,7 @@ limit will probably get it killed again.
     <div class="pbgrid">
       <div><h3>disk &amp; storage</h3><ul><li>Disk full</li><li>Disk filling fast, with the file and process writing it</li><li>Inodes exhausted</li></ul></div>
       <div><h3>memory &amp; cpu</h3><ul><li>OOM kills, cgroup or host</li><li>Runaway CPU process</li><li>Zombie processes and the parent not reaping them</li></ul></div>
-      <div><h3>services &amp; web</h3><ul><li>Service installed but not running, with the config line that broke it</li><li>Port already held, and by which process</li><li>PHP-FPM pool exhausted, with the slow script</li><li>MySQL out of connections</li><li>Web root permissions causing 403s</li></ul></div>
+      <div><h3>services &amp; web</h3><ul><li>Service installed but not running, with the config line that broke it</li><li>Port already held, and by which process</li><li>PHP-FPM pool exhausted (names the slow script when the slowlog has it)</li><li>MySQL out of connections</li><li>Web root permissions causing 403s</li></ul></div>
       <div><h3>security &amp; access</h3><ul><li>fail2ban banning the admin</li><li>TLS certificate expiring or expired</li></ul></div>
       <div><h3>network &amp; time</h3><ul><li>DNS resolver broken (and not just "no route")</li><li>Clock drift, NTP not synchronised</li><li>Mail queue stuck (Postfix, Exim)</li></ul></div>
       <div><h3>jobs &amp; packages</h3><ul><li>Cron job failing silently</li><li>Package manager lock held by a stuck process</li></ul></div>
@@ -390,34 +390,34 @@ limit will probably get it killed again.
   var S=[
    {id:'nginx',tab:'nginx won\'t start',title:'A typo took the site down',host:'root@web1 · after a config edit',
     symptom:'The site returns "connection refused". systemctl says nginx failed. Someone edited a config on Friday.',
-    cause:'An unknown directive in /etc/nginx/conf.d/shop.conf, line 4. nginx refuses to start.',
-    hard:'systemd\'s own "Failed to start" line is the loudest thing in the journal and says nothing useful. The real error is one line above it, in nginx\'s log.',
-    out:'<span class="p">$</span> <span class="w">onduty diagnose</span>\n\n<span class="crit">CRITICAL</span> nginx installed but not running\n  Last error: [emerg] unknown directive\n  "locaton" in /etc/nginx/conf.d/shop.conf:4\n  <span class="acc">[E1]</span> /proc: no nginx process\n  <span class="acc">[E2]</span> /var/log/nginx/error.log\n\n<span class="p">Next steps:</span>\n  sudo nginx -t\n  fix line 4, then: sudo systemctl start nginx'},
-   {id:'disk',tab:'disk filling fast',title:'The disk will be full before you finish your coffee',host:'root@app1 · 94% and climbing',
-    symptom:'Writes start failing intermittently. df shows 94%, which "isn't 100% yet".',
-    cause:'A debug log is growing at about 5 MB/s. At that rate /var/log is full in minutes, not days.',
-    hard:'A percentage doesn\'t tell you speed. Finding which file is growing, and which process is writing it, takes several commands under pressure.',
-    out:'<span class="p">$</span> <span class="w">onduty diagnose</span>\n\n<span class="crit">CRITICAL</span> /var/log is filling fast\n  94% used, growing ~5 MB/s\n  full in about 2 minutes\n  growing file: /var/log/app/debug.log\n  written by: app-worker (pid 812)\n  <span class="acc">[E1]</span> statfs, 2 samples 5s apart\n  <span class="acc">[E2]</span> /proc/812/fd\n\n<span class="p">Next steps:</span>\n  check why debug logging is on\n  truncate (not delete) the open file'},
+    cause:'An unknown directive ("locaton") in /etc/nginx/conf.d/shop.conf, line 4. nginx refuses to start.',
+    hard:'On systemd hosts the loudest line in the journal is "Failed to start nginx.service", which says nothing useful. The real error is nginx\'s own [emerg] line, and that is the one onduty shows.',
+    out:'1 problem found: 1 critical, 0 warning, 0 info.\n\n<span class="crit">1. CRITICAL</span> Service installed but not running\n   nginx is installed (/usr/sbin/nginx) but not\n   running. Last error: [emerg] unknown directive\n   "locaton" in /etc/nginx/conf.d/shop.conf:4\n\n   <span class="p">Next steps (suggestions; nothing was run)</span>\n   1) Validate the config: sudo nginx -t\n   2) Check how it is started on this box\n   3) Fix the cause, then start it\n\n   <span class="w">Evidence</span>\n   <span class="acc">[E1]</span> /proc/*/comm\n        no process named nginx is running\n   <span class="acc">[E2]</span> /var/log/nginx/error.log\n        [emerg] unknown directive "locaton" in\n        /etc/nginx/conf.d/shop.conf:4'},
+   {id:'disk',tab:'disk filling fast',title:'Only 11% full, and in trouble anyway',host:'root@app1 · nothing has failed yet',
+    symptom:'Nothing, yet. df says /data is 11% full, so nobody is worried.',
+    cause:'A worker left debug logging on. The log grows almost 1 MB per second, so /data is full in about 17 minutes.',
+    hard:'A usage percentage says nothing about speed. Finding which file is growing, and which process holds it open, takes several commands. And deleting it with rm doesn\'t free the space.',
+    out:'1 problem found: 0 critical, 1 warning, 0 info.\n\n<span class="warn">1. WARNING</span>  Filesystem filling up fast\n   /data is 11% full and growing 916K/s: at this\n   rate its 918M free will be gone in about 17m5s.\n   Largest file being written:\n   /data/logs/worker-debug.log (67M, open in\n   worker, pid 13)\n\n   <span class="p">Next steps (suggestions; nothing was run)</span>\n   1) Confirm it is still growing (ls -l, twice)\n   2) See who writes it: sudo lsof +D /data\n   3) Stop the cause first. Truncate a log held\n      open with : > file, not rm\n\n   <span class="w">Evidence</span>\n   <span class="acc">[E2]</span> statfs(/data) sampled twice, 5.0s apart\n        used 102M -> 106M (+4.5M in 5.0s)\n   <span class="acc">[E3]</span> /proc/*/fd and a metadata walk of /data\n        67M /data/logs/worker-debug.log\n        held open by worker (pid 13)'},
    {id:'oom',tab:'OOM killed nginx',title:'Something ate the memory, nginx paid for it',host:'root@web1 · inside a 64 MB limit',
-    symptom:'nginx is down and its log says nothing about why. Restarting it works, then it dies again.',
-    cause:'A report job keeps hitting the cgroup memory limit. The OOM killer picks nginx first.',
-    hard:'The process that died isn\'t the one causing it, and the only trace is in the kernel log or cgroup counters.',
-    out:'<span class="p">$</span> <span class="w">onduty diagnose</span>\n\n<span class="crit">CRITICAL</span> OOM killer fired 4 times\n  memory.max 64M, oom_kill 4  <span class="acc">[E1]</span>\n<span class="crit">CRITICAL</span> nginx installed, not running\n  no nginx process            <span class="acc">[E2]</span>\n\n<span class="w">Verdict:</span> the OOM kills most likely took\nnginx down. Restarting under the same\nlimit will probably get it killed again.'},
-   {id:'php',tab:'PHP-FPM pool full',title:'"The site is slow" means every worker is stuck',host:'root@shop1 · 502s under light load',
+    symptom:'nginx is down and its own log only says a worker "exited on signal 9". Restart it and it dies again.',
+    cause:'A report job keeps hitting the 64 MB memory limit. The OOM killer took nginx down with it.',
+    hard:'The process that died isn\'t the one causing it, and the cause only shows up in cgroup counters or the kernel log.',
+    out:'2 problems found: 2 critical, 0 warning, 0 info.\n\n<span class="crit">1. CRITICAL</span> Process killed by the OOM killer\n   The OOM killer fired 4 time(s) in cgroup /,\n   memory limit 64M\n   <span class="acc">[E1]</span> memory.events.local: oom_kill 4\n        memory.max = 67108864\n\n<span class="crit">2. CRITICAL</span> Service installed but not running\n   nginx is installed but not running. Last error:\n   [alert] worker process 17 exited on signal 9\n   <span class="acc">[E2]</span> no process named nginx is running\n\n<span class="w">AI summary</span> <span class="p">(optional)</span>\n   nginx is down and the OOM kills may be the\n   cause. Restarting it under the same 64M limit\n   will probably get it killed again.'},
+   {id:'php',tab:'PHP-FPM pool full',title:'"The site is slow" means every worker is busy',host:'root@shop1 · 502s under light load',
     symptom:'Pages hang, then 502/504. Server load looks low, so nobody suspects the server.',
-    cause:'PHP-FPM hit pm.max_children. Every worker is stuck in the same slow checkout script.',
-    hard:'The warning is buried in the FPM log, and the slow script is only named in the slowlog, if it\'s even enabled.',
-    out:'<span class="p">$</span> <span class="w">onduty diagnose</span>\n\n<span class="crit">CRITICAL</span> PHP-FPM pool "www" exhausted\n  reached pm.max_children = 5\n  stuck script: /var/www/shop/checkout.php\n  <span class="acc">[E1]</span> php-fpm.log: max_children warning\n  <span class="acc">[E2]</span> "executing too slow" x 14\n\n<span class="p">Next steps:</span>\n  find why checkout.php blocks (DB? API?)\n  raise max_children only if RAM allows'},
+    cause:'PHP-FPM hit pm.max_children. Every worker is busy, so new requests wait in the queue.',
+    hard:'The warning is buried in the PHP-FPM log, and the right fix depends on why requests got slow, not just on adding workers.',
+    out:'1 problem found: 1 critical, 0 warning, 0 info.\n\n<span class="crit">1. CRITICAL</span> PHP-FPM pool out of workers\n   (pm.max_children reached)\n   PHP-FPM pool www reached pm.max_children (3)\n   1 time(s) in the last 24h; 3 worker(s) running\n\n   <span class="p">Next steps (suggestions; nothing was run)</span>\n   1) What are the workers doing, and for how long\n      (ps), and turn on the slowlog\n   2) Check what made requests slow before adding\n      workers: hot URLs, bots, the database\n   3) If it is real load, size pm.max_children\n      to memory, then reload PHP-FPM\n\n   <span class="w">Evidence</span>\n   <span class="acc">[E1]</span> pool www: 3 worker(s), pm.max_children = 3\n   <span class="acc">[E2]</span> /var/log/php8.2-fpm.log: WARNING: [pool www]\n        server reached pm.max_children setting (3)'},
    {id:'f2b',tab:'locked yourself out',title:'fail2ban banned the admin',host:'root@vps1 · via console',
-    symptom:'SSH times out from the office. It works from your phone hotspot. Nothing is "down".',
-    cause:'A script retried an old password, and fail2ban banned the admin\'s own IP. ignoreip doesn\'t cover it.',
-    hard:'It looks like a network problem. The answer is in the ban list, cross-checked against who normally logs in.',
-    out:'<span class="p">$</span> <span class="w">onduty diagnose</span>\n\n<span class="warn">WARNING</span> fail2ban banned a known admin IP\n  198.51.100.7 banned in jail sshd\n  same IP had successful logins as admin\n  not covered by ignoreip\n  <span class="acc">[E1]</span> fail2ban-client status sshd\n  <span class="acc">[E2]</span> auth log: Accepted publickey\n\n<span class="p">Next steps:</span>\n  fail2ban-client set sshd unbanip 198.51.100.7\n  add it to ignoreip'},
-   {id:'cert',tab:'cert expiring',title:'Renewal has been failing quietly',host:'root@api1 · nothing looks wrong yet',
-    symptom:'Nothing, yet. In 5 days browsers will show a security warning and the API clients will fail.',
-    cause:'The certificate for api.example.test expires in 5 days. The other site on the same box is fine.',
-    hard:'Nothing alerts until it\'s too late, and a box with several sites needs every certificate checked, not just one.',
-    out:'<span class="p">$</span> <span class="w">onduty diagnose</span>\n\n<span class="warn">WARNING</span> TLS certificate expiring soon\n  api.example.test expires in 5 days\n  /etc/ssl/api/fullchain.pem\n  <span class="acc">[E1]</span> nginx conf: ssl_certificate\n  <span class="acc">[E2]</span> x509 NotAfter\n\n<span class="ok">ok</span> www.example.test: 200 days left\n\n<span class="p">Next steps:</span>\n  run the renewal by hand, read its error'}
+    symptom:'SSH times out from the office but works from a phone hotspot. Nothing looks "down".',
+    cause:'The deploy user\'s IP tripped the sshd jail after a few failed attempts, then logged in fine. It isn\'t in ignoreip, so it\'s now banned.',
+    hard:'It looks like a network problem. The answer is in the ban list, cross-checked against who normally logs in successfully.',
+    out:'1 problem found: 1 critical, 0 warning, 0 info.\n\n<span class="crit">1. CRITICAL</span> fail2ban banned an IP that logs in\n   successfully\n   jail sshd has banned 198.51.100.23, an address\n   that logged in successfully as deploy after 3\n   failed attempt(s)\n\n   <span class="p">Next steps (suggestions; nothing was run)</span>\n   1) Confirm: sudo fail2ban-client status sshd\n   2) Unban: sudo fail2ban-client set sshd unbanip\n      198.51.100.23\n   3) Add trusted admin addresses to ignoreip\n\n   <span class="w">Evidence</span>\n   <span class="acc">[E1]</span> /var/log/fail2ban.log: [sshd] Ban 198.51.100.23\n   <span class="acc">[E2]</span> /var/log/auth.log: Accepted publickey for\n        deploy from 198.51.100.23'},
+   {id:'cert',tab:'cert expiring',title:'Nothing renews this certificate',host:'root@shop1 · nothing looks wrong yet',
+    symptom:'Nothing, yet. In 3 days browsers will show a security warning.',
+    cause:'The certificate nginx serves for shop.example.test expires in 3 days, and nothing on the box renews it.',
+    hard:'Nothing alerts until it\'s too late, and a box with several sites needs every certificate nginx or Apache references checked.',
+    out:'1 problem found: 1 critical, 0 warning, 0 info.\n\n<span class="crit">1. CRITICAL</span> TLS certificate expiring or expired\n   Certificate for shop.example.test expires in\n   3 days: /etc/ssl/shop/fullchain.pem\n\n   <span class="p">Next steps (suggestions; nothing was run)</span>\n   1) If certbot manages it: sudo certbot renew\n      --dry-run, and check its timer\n   2) Otherwise renew it with your CA\n   3) Reload the web server afterwards\n\n   <span class="w">Evidence</span>\n   <span class="acc">[E1]</span> /etc/ssl/shop/fullchain.pem\n        subject=CN=shop.example.test\n        notAfter=Sun, 13 Dec 2026 (3.0 days from now)\n        referenced by /etc/nginx/conf.d/shop.conf'}
   ];
 
   var tabs=document.getElementById('tabs');
