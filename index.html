@@ -181,7 +181,7 @@ footer a{color:var(--muted)}
       <a class="btn btn-primary" href="#examples">See real examples</a>
       <a class="btn btn-ghost" href="https://github.com/opsonduty/onduty">Star on GitHub</a>
     </div>
-    <p class="tags">One ~10 MB binary · read-only · works without AI · Ubuntu, Debian, AlmaLinux, Rocky</p>
+    <p class="tags">One ~10 MB binary · read-only · works without AI · Debian/Ubuntu and RHEL family</p>
   </div>
 
   <div class="term" role="img" aria-label="Terminal: onduty finds that the OOM killer took nginx down, cites the evidence and suggests next steps">
@@ -442,7 +442,7 @@ diff before.txt after.txt</pre></div>
     <details><summary>What does the AI see, and is it required?</summary><p>It's optional. Without an API key, or with --no-llm, you get the full playbook report. With a key, only the findings and their evidence are sent, after secrets are masked. You use your own Anthropic key, so you control the account and the cost.</p></details>
     <details><summary>Does it need internet access?</summary><p>Only for the optional AI summary and the DNS check. With --offline nothing leaves the machine.</p></details>
     <details><summary>Does it work in containers or on Kubernetes?</summary><p>It runs inside containers and understands cgroup memory limits, which is how it tests itself. But it's built for the server itself, not for cluster-wide Kubernetes troubleshooting. Tools like K8sGPT and HolmesGPT are better there.</p></details>
-    <details><summary>Which distributions are supported?</summary><p>Tested on Ubuntu 24.04, Debian 12, AlmaLinux 9 and Rocky Linux 9, on amd64 and arm64. Other systemd or non-systemd Linux distributions usually work; report what doesn't.</p></details>
+    <details><summary>Does it run on Red Hat, CentOS, Rocky, AlmaLinux?</summary><p>It's a static binary, so it runs on practically any Linux on amd64 or arm64. The benchmark runs on Ubuntu 24.04, Debian 12, AlmaLinux 9 and Rocky Linux 9. AlmaLinux and Rocky are rebuilds of Red Hat Enterprise Linux, so RHEL 9, Oracle Linux, CentOS Stream and CloudLinux should behave the same. Older systems such as CentOS 7 work too, but are not part of the benchmark yet. If something doesn't work on your distribution, please open an issue.</p></details>
     <details><summary>Can it fix things for me?</summary><p>Not yet. Safe fixes are next on the roadmap: every fix as a diff, with dry-run, a config snapshot, your explicit approval and automatic rollback if a health check fails.</p></details>
   </div>
 </section>
