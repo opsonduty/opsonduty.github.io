@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>onduty — a senior sysadmin on call for every Linux box</title>
+<title>onduty: a senior sysadmin on call for every Linux box</title>
 <meta name="description" content="Run one command on a misbehaving Linux server and get what's wrong, the evidence, and what to do next. Open source, one binary, read-only.">
-<meta property="og:title" content="onduty — a senior sysadmin on call for every Linux box">
+<meta property="og:title" content="onduty: a senior sysadmin on call for every Linux box">
 <meta property="og:description" content="One command on a misbehaving Linux server: what's wrong, the evidence, and what to do next. Open source, read-only.">
 <meta property="og:url" content="https://opsonduty.github.io/">
 <meta property="og:image" content="https://opsonduty.github.io/social.png">
@@ -48,7 +48,7 @@ h3{font-size:19px;margin:0 0 8px;line-height:1.3}
 .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:48px;align-items:center;padding:64px 0 88px;border-top:0}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .install{margin-top:26px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:10px 10px 10px 16px;max-width:640px}
-.install code{flex:1;background:none;border:0;padding:0;font-size:13.5px;overflow-x:auto;white-space:nowrap}
+.install code{flex:1;background:none;border:0;padding:0;font-size:13.5px;white-space:pre-wrap;word-break:break-all;line-height:1.55}
 .install code span{color:var(--dim)}
 .copy{background:transparent;border:1px solid var(--line2);color:var(--muted);border-radius:6px;padding:8px 12px;font:600 13px Inter,sans-serif;cursor:pointer;min-height:36px}
 .copy:hover{color:var(--text);border-color:var(--dim)}
@@ -80,7 +80,26 @@ h3{font-size:19px;margin:0 0 8px;line-height:1.3}
 .use{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
 .use .when{font-family:var(--mono);font-size:12.5px;color:var(--accent);display:block;margin-bottom:8px}
 .use p{margin:0 0 12px;color:var(--muted)}
-.use pre{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:13px/1.6 var(--mono);color:#C3CAD3;overflow-x:auto}
+.use pre{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:13px/1.6 var(--mono);color:#C3CAD3;white-space:pre-wrap;word-break:break-word}
+.recipe pre,.cfg pre{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font:13px/1.65 var(--mono);color:#C3CAD3;white-space:pre-wrap;word-break:break-word}
+.recipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:18px;margin-top:36px}
+.recipe{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.recipe p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.recipe .c{color:var(--dim)}
+.ai{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px;margin-top:36px;align-items:start}
+.steps{margin:0;padding-left:22px;color:var(--muted)}
+.steps li{margin:0 0 16px}
+.steps b{color:var(--text)}
+.steps pre{margin:8px 0 0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font:13px/1.65 var(--mono);color:#C3CAD3;white-space:pre-wrap;word-break:break-word}
+.summary{background:var(--card);border:1px solid var(--accent);border-radius:12px;padding:24px;font-size:15px;color:#C3CAD3}
+.summary h3{font-size:15px;font-family:var(--mono);color:var(--accent);font-weight:600}
+.summary p{margin:0 0 10px}
+.summary ul,.summary ol{margin:0 0 10px;padding-left:20px}
+.models{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.models td,.models th{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;color:var(--muted)}
+.models th{color:var(--dim);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.models td:first-child{font-family:var(--mono);color:var(--text);white-space:nowrap}
+.term-body{white-space:pre-wrap!important;word-break:break-word}
 /* flow */
 .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:36px;counter-reset:s}
 .step{border:1px solid var(--line);border-radius:12px;padding:22px}
@@ -117,7 +136,7 @@ details:last-child{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
 summary:after{content:"+";color:var(--accent);font-family:var(--mono)}
-details[open] summary:after{content:"–"}
+details[open] summary:after{content:"-"}
 details p{color:var(--muted);margin:10px 0 0;max-width:760px}
 .oncall{background:var(--bg2)}
 .oncall-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:center}
@@ -138,6 +157,8 @@ footer a{color:var(--muted)}
       <a href="#examples">Examples</a>
       <a href="#when">When to use</a>
       <a href="#how">How it works</a>
+      <a href="#ai">AI summary</a>
+      <a href="#recipes">Recipes</a>
       <a href="#faq">FAQ</a>
       <a class="btn btn-ghost" href="https://github.com/opsonduty/onduty">GitHub</a>
     </nav>
@@ -281,6 +302,105 @@ the same limit will probably get it killed.
   </div>
 </section>
 
+<!-- AI -->
+<section id="ai" aria-labelledby="ai-title">
+  <div class="wrap">
+    <p class="eyebrow">AI summary</p>
+    <h2 id="ai-title">Turn on the AI summary in two steps.</h2>
+    <p class="lead">The playbooks already give you a complete report. With an API key, onduty also asks an LLM to read the findings, connect them and tell you what happened in plain words. You use your own key, so you control the account and what it costs.</p>
+    <div class="ai">
+      <div>
+        <ol class="steps">
+          <li><b>Get a key.</b> Create one in the Anthropic Console (platform.claude.com, under API Keys). A few dollars of credit lasts a long time: each diagnosis is one short request.</li>
+          <li><b>Export it and run.</b> onduty picks it up from the environment.
+<pre>export ANTHROPIC_API_KEY=sk-ant-...
+sudo -E onduty diagnose</pre></li>
+          <li><b>Optional: make it permanent.</b> Put your defaults in <code>~/.config/onduty/config.yaml</code>. The key itself always comes from the environment, never from the file.
+<div class="cfg"><pre>llm:
+  provider: anthropic
+  model: claude-sonnet-5-5
+  max_tokens: 16000
+  base_url: https://api.anthropic.com   # or a gateway / proxy
+mask:
+  ips: true       # secrets are always masked
+  emails: true</pre></div></li>
+        </ol>
+        <table class="models">
+          <thead><tr><th>Option</th><th>When to use it</th></tr></thead>
+          <tbody>
+            <tr><td>default (Sonnet)</td><td>Most runs. Fast, inexpensive, and good at connecting two or three findings.</td></tr>
+            <tr><td>--model claude-opus-5-5</td><td>A messy box with many findings, or when you want the deepest reasoning about the cause.</td></tr>
+            <tr><td>ONDUTY_LLM_MODEL=…</td><td>Set the model once for every run on that machine.</td></tr>
+            <tr><td>ANTHROPIC_BASE_URL=…</td><td>Send requests through your company's AI gateway or proxy.</td></tr>
+            <tr><td>--no-llm</td><td>Skip the AI for this run. The report is still complete.</td></tr>
+            <tr><td>--offline</td><td>No AI and no network at all.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="summary">
+          <h3>A real AI summary (oom-took-nginx scenario)</h3>
+          <p><b>Verdict:</b> The memory cgroup at / is capped at 64M and the OOM killer has fired 4 times [E1]; nginx is installed but not running [E2], and the OOM kills may be the cause.</p>
+          <p><b>Root cause chain:</b></p>
+          <ul>
+            <li>The workload exceeds the 64M memory.max limit: oom 4, oom_kill 4 [E1]</li>
+            <li>The OOM kills possibly killed nginx: no nginx process is running [E2]. The kernel log is unreadable, so the killed process names are unknown.</li>
+            <li>Alternative: nginx was stopped by hand or never started after boot. Nothing in the evidence shows which.</li>
+          </ul>
+          <p><b>Next steps:</b></p>
+          <ol>
+            <li>Find what is hitting the 64M limit: ps aux --sort=-rss | head and cat /sys/fs/cgroup/memory.current</li>
+            <li>Check why nginx stopped: tail /var/log/nginx/error.log and nginx -t. systemd is not running, so this is probably a container.</li>
+            <li>Once memory is understood, start nginx, or raise the limit if 64M is too small. A restart under the same limit will likely be killed again.</li>
+          </ol>
+        </div>
+        <p class="note">What the model receives: the findings and their evidence, with passwords, tokens, keys and connection strings replaced by placeholders. It is told to cite evidence IDs, and the report flags any citation to evidence that doesn't exist.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECIPES -->
+<section id="recipes" aria-labelledby="rec-title">
+  <div class="wrap">
+    <p class="eyebrow">Recipes</p>
+    <h2 id="rec-title">Copy, paste, adapt.</h2>
+    <div class="recipes">
+      <div class="recipe"><h3>Full check with the AI summary</h3><p>Root sees every log. -E keeps your API key in the environment for sudo.</p>
+<pre>export ANTHROPIC_API_KEY=sk-ant-...
+sudo -E onduty diagnose</pre></div>
+      <div class="recipe"><h3>Save a report for a ticket</h3><p>Markdown pastes cleanly into Jira, GitHub, Zendesk or an email.</p>
+<pre>sudo onduty diagnose -f markdown -o /tmp/web1-$(date +%F).md</pre></div>
+      <div class="recipe"><h3>Check a remote server over SSH</h3><p>onduty runs on the remote box; only the report comes back to you.</p>
+<pre>ssh web1 'sudo onduty diagnose --no-llm -f markdown' > web1.md</pre></div>
+      <div class="recipe"><h3>Check a few servers in one go</h3><p>One report per host, no agents, nothing left behind.</p>
+<pre>for h in web1 web2 db1; do
+  ssh "$h" 'sudo onduty diagnose --no-llm -f markdown' > "$h.md"
+done</pre></div>
+      <div class="recipe"><h3>Nightly check that only speaks up when needed</h3><p>JSON plus jq: mail the report only if there's at least one finding.</p>
+<pre>onduty diagnose --no-llm -f json -o /var/log/onduty.json
+jq -e '.findings | length > 0' /var/log/onduty.json \
+  && onduty diagnose --no-llm -f markdown \
+     | mail -s "onduty: $(hostname)" you@example.com</pre></div>
+      <div class="recipe"><h3>Post findings to Slack</h3><p>List the finding IDs in a channel through an incoming webhook.</p>
+<pre>ids=$(onduty diagnose --no-llm -f json | jq -r '[.findings[].id] | join(", ")')
+[ -n "$ids" ] && curl -s -X POST -H 'Content-Type: application/json' \
+  -d "{\"text\":\"$(hostname): $ids\"}" "$SLACK_WEBHOOK_URL"</pre></div>
+      <div class="recipe"><h3>Before and after a change</h3><p>Snapshot, change, compare. New findings show up in the diff.</p>
+<pre>onduty diagnose --no-llm -f json | jq -r '.findings[].id' | sort > before.txt
+# ... upgrade, reboot, deploy ...
+onduty diagnose --no-llm -f json | jq -r '.findings[].id' | sort > after.txt
+diff before.txt after.txt</pre></div>
+      <div class="recipe"><h3>Use a different model for one run</h3><p>Deeper reasoning for a box with many problems at once.</p>
+<pre>sudo -E onduty diagnose --model claude-opus-5-5</pre></div>
+      <div class="recipe"><h3>Nothing may leave the machine</h3><p>No AI call, no DNS query. Good for regulated or air-gapped servers.</p>
+<pre>sudo onduty diagnose --offline</pre></div>
+      <div class="recipe"><h3>Run without root</h3><p>It still works, and lists exactly what it couldn't read.</p>
+<pre>onduty diagnose --no-llm</pre></div>
+    </div>
+  </div>
+</section>
+
 <!-- BENCHMARK -->
 <section id="benchmark" aria-labelledby="bench-title">
   <div class="wrap">
@@ -288,8 +408,8 @@ the same limit will probably get it killed.
     <h2 id="bench-title">Measured against servers that break themselves.</h2>
     <p class="lead">Every check has a scenario: a container that reproduces the failure on four distros. A healthy box with noisy logs must report nothing. A separate blind set, written apart and never used for tuning, keeps the score honest.</p>
     <div class="three">
-      <div class="card"><span class="k">regular set, as root</span><div class="score">23<small>/23</small></div><p>Including a healthy server that must produce zero findings.</p><div class="distros"><span>ubuntu:24.04</span><span>debian:12</span><span>almalinux:9</span><span>rockylinux:9</span></div></div>
-      <div class="card"><span class="k">as a normal user</span><div class="score">19–20<small>/23</small></div><p>Every miss is a file only root can read, and the report says so instead of guessing.</p></div>
+      <div class="card"><span class="k">regular set, as root</span><div class="score">28<small>/28</small></div><p>Including six healthy servers full of everyday noise (old errors in logs, bot traffic, Docker DNS, weekly cron jobs) that must report nothing.</p><div class="distros"><span>ubuntu:24.04</span><span>debian:12</span><span>almalinux:9</span><span>rockylinux:9</span></div></div>
+      <div class="card"><span class="k">as a normal user</span><div class="score">24<small>/28</small></div><p>25 of 28 on AlmaLinux and Rocky. Every miss is a file only root can read, and the report says so instead of guessing.</p></div>
       <div class="card"><span class="k">blind holdout</span><div class="score">10<small>/12</small></div><p>Still missed, and listed openly: a cron backup failing silently, memory thrashing without swap.</p></div>
     </div>
   </div>
@@ -309,28 +429,6 @@ the same limit will probably get it killed.
       <div><h3>jobs &amp; packages</h3><ul><li>Cron job failing silently</li><li>Package manager lock held by a stuck process</li></ul></div>
     </div>
     <p class="note" style="font-size:15px;margin-top:24px">Playbooks are plain YAML. <a href="https://github.com/opsonduty/onduty/blob/main/CONTRIBUTING.md">Add one with a scenario</a> and it runs in the benchmark on every distro.</p>
-  </div>
-</section>
-
-<!-- USAGE -->
-<section id="usage" aria-labelledby="use-title">
-  <div class="wrap">
-    <p class="eyebrow">Usage</p>
-    <h2 id="use-title">Everything you need to know to run it.</h2>
-    <div class="tblwrap">
-    <table class="tbl">
-      <thead><tr><th>Command</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td>onduty diagnose</td><td>Full check. Adds an AI summary if ANTHROPIC_API_KEY is set.</td></tr>
-        <tr><td>--no-llm</td><td>Playbooks only. The report is still complete.</td></tr>
-        <tr><td>--offline</td><td>No network at all: skips DNS queries and the AI call.</td></tr>
-        <tr><td>-f json | markdown</td><td>Machine-readable output for cron and alerts, or Markdown for tickets.</td></tr>
-        <tr><td>-o report.md</td><td>Write the report to a file.</td></tr>
-        <tr><td>--model …</td><td>Pick the model for the summary (default: Claude Sonnet).</td></tr>
-        <tr><td>sudo onduty diagnose</td><td>Full visibility. Without root it still works and lists what it couldn't see.</td></tr>
-      </tbody>
-    </table>
-    </div>
   </div>
 </section>
 
