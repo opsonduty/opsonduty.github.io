@@ -3,84 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>onduty - a senior sysadmin on call for every Linux box</title>
-<meta name="description" content="onduty is an open-source AI agent that diagnoses plain Linux servers: VPS, cloud VMs, bare metal. One static binary, read-only by default, evidence for every claim.">
+<title>onduty — a senior sysadmin on call for every Linux box</title>
+<meta name="description" content="Run one command on a misbehaving Linux server and get what's wrong, the evidence, and what to do next. Open source, one binary, read-only.">
 <meta property="og:title" content="onduty — a senior sysadmin on call for every Linux box">
-<meta property="og:description" content="Open-source AI agent that diagnoses plain Linux servers. One binary, read-only, evidence for every claim.">
+<meta property="og:description" content="One command on a misbehaving Linux server: what's wrong, the evidence, and what to do next. Open source, read-only.">
 <meta property="og:url" content="https://opsonduty.github.io/">
+<meta property="og:image" content="https://opsonduty.github.io/social.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230E1116'/><circle cx='16' cy='16' r='6' fill='%234CC38A'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0E1116; --bg2:#11151B; --card:#161B22; --line:#232A35; --line2:#2E3643;
-  --text:#E6E8EB; --muted:#A8B1BD; --dim:#8B95A3;
-  --accent:#F5A524; --green:#4CC38A; --red:#FF8A7A;
+  --bg:#0E1116;--bg2:#11151B;--card:#161B22;--line:#232A35;--line2:#2E3643;
+  --text:#E6E8EB;--muted:#A8B1BD;--dim:#8B95A3;
+  --accent:#F5A524;--green:#4CC38A;--red:#FF8A7A;--yellow:#F2CC60;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:var(--accent)} a:hover{color:#FFC35C}
+a{color:var(--accent)}a:hover{color:#FFC35C}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 .mono{font-family:var(--mono)}
-header{position:sticky;top:0;z-index:10;background:rgba(14,17,22,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+code{font-family:var(--mono);font-size:.92em;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+header{position:sticky;top:0;z-index:10;background:rgba(14,17,22,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-family:var(--mono);font-weight:700;font-size:19px}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(76,195,138,.6);animation:pulse 2.4s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(76,195,138,.55)}70%{box-shadow:0 0 0 10px rgba(76,195,138,0)}100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}}
-@media (prefers-reduced-motion:reduce){.dot{animation:none}}
 .logo b{color:var(--accent)}
-nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap;font-size:15px}
-nav a{color:var(--muted);text-decoration:none} nav a:hover{color:var(--text)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--green);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(76,195,138,.55)}70%{box-shadow:0 0 0 10px rgba(76,195,138,0)}100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}html{scroll-behavior:auto}}
+nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap;font-size:15px}
+nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--text)}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:8px;font-weight:600;text-decoration:none;font-size:15px;min-height:44px}
-.btn-primary{background:var(--accent);color:#0E1116} .btn-primary:hover{background:#FFB84A;color:#0E1116}
-.btn-ghost{border:1px solid var(--line2);color:var(--text)} .btn-ghost:hover{border-color:var(--dim);color:var(--text)}
+.btn-primary{background:var(--accent);color:#0E1116}.btn-primary:hover{background:#FFB84A;color:#0E1116}
+.btn-ghost{border:1px solid var(--line2);color:var(--text)}.btn-ghost:hover{border-color:var(--dim);color:var(--text)}
 section{padding:88px 0;border-top:1px solid var(--line)}
-section:first-of-type{border-top:0}
 .eyebrow{font-family:var(--mono);color:var(--accent);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
-h1{font-size:clamp(36px,6vw,60px);line-height:1.06;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.06;letter-spacing:-.02em;margin:0}
 h2{font-size:clamp(28px,4vw,38px);letter-spacing:-.01em;line-height:1.15;margin:0 0 14px}
-h3{font-size:19px;margin:0 0 8px}
-.lead{font-size:19px;color:var(--muted);max-width:620px;margin:20px 0 0}
-.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:48px;align-items:center;padding:72px 0 96px}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.install{margin-top:28px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:12px 12px 12px 16px;max-width:620px}
-.install code{flex:1;font-family:var(--mono);font-size:13.5px;color:var(--text);overflow-x:auto;white-space:nowrap}
+h3{font-size:19px;margin:0 0 8px;line-height:1.3}
+.lead{font-size:19px;color:var(--muted);max-width:660px;margin:18px 0 0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:48px;align-items:center;padding:64px 0 88px;border-top:0}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.install{margin-top:26px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:10px 10px 10px 16px;max-width:640px}
+.install code{flex:1;background:none;border:0;padding:0;font-size:13.5px;overflow-x:auto;white-space:nowrap}
 .install code span{color:var(--dim)}
 .copy{background:transparent;border:1px solid var(--line2);color:var(--muted);border-radius:6px;padding:8px 12px;font:600 13px Inter,sans-serif;cursor:pointer;min-height:36px}
 .copy:hover{color:var(--text);border-color:var(--dim)}
-.tags{font-family:var(--mono);font-size:13px;color:var(--dim);margin-top:18px}
-.term{background:var(--card);border:1px solid var(--line2);border-radius:12px;overflow:hidden;font-family:var(--mono);font-size:13.5px;line-height:1.75;min-width:0}
+.tags{font-family:var(--mono);font-size:13px;color:var(--dim);margin-top:16px}
+.term{background:var(--card);border:1px solid var(--line2);border-radius:12px;overflow:hidden;font-family:var(--mono);font-size:13.5px;line-height:1.7;min-width:0}
 .term-bar{display:flex;gap:8px;align-items:center;padding:11px 16px;background:#1B212A;border-bottom:1px solid var(--line2)}
 .term-bar i{width:11px;height:11px;border-radius:50%;background:#3A4250;display:block}
 .term-bar span{margin-left:8px;font-size:12px;color:var(--dim)}
-.term-body{padding:18px 20px;color:#C3CAD3;overflow-x:auto}
-.term-body div{white-space:pre}
-.p{color:var(--dim)} .crit{color:var(--red);font-weight:700} .ok{color:var(--green)} .acc{color:var(--accent)} .w{color:var(--text)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:36px}
+.term-body{padding:18px 20px;color:#C3CAD3;overflow-x:auto;white-space:pre}
+.p{color:var(--dim)}.crit{color:var(--red);font-weight:700}.warn{color:var(--yellow);font-weight:700}.ok{color:var(--green)}.acc{color:var(--accent)}.w{color:var(--text);font-weight:600}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:36px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px}
 .card p{margin:0;color:var(--muted)}
-.card .k{font-family:var(--mono);color:var(--accent);font-size:13px;margin-bottom:10px;display:block}
-.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:36px;counter-reset:step}
-.step{border:1px solid var(--line);border-radius:12px;padding:22px;position:relative}
-.step:before{counter-increment:step;content:"0" counter(step);font-family:var(--mono);color:var(--accent);font-size:13px;display:block;margin-bottom:8px}
+.k{font-family:var(--mono);color:var(--accent);font-size:13px;margin-bottom:10px;display:block}
+.big{font-family:var(--mono);font-size:32px;font-weight:700;color:var(--text);display:block;margin-bottom:6px}
+/* scenarios */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.tab{background:transparent;border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:10px 16px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:44px}
+.tab:hover{color:var(--text);border-color:var(--dim)}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#0E1116}
+.scn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px;margin-top:22px;align-items:start}
+.scn-side h3{font-size:22px}
+.scn-side dl{margin:18px 0 0}
+.scn-side dt{font-family:var(--mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:16px}
+.scn-side dd{margin:4px 0 0;color:var(--muted)}
+.note{font-size:13px;color:var(--dim);margin-top:12px}
+/* use cases */
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:36px}
+.use{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.use .when{font-family:var(--mono);font-size:12.5px;color:var(--accent);display:block;margin-bottom:8px}
+.use p{margin:0 0 12px;color:var(--muted)}
+.use pre{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:13px/1.6 var(--mono);color:#C3CAD3;overflow-x:auto}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:36px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:12px;padding:22px}
+.step:before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);color:var(--accent);font-size:13px;display:block;margin-bottom:8px}
 .step p{margin:0;color:var(--muted);font-size:15px}
 .step.hl{border-color:var(--accent);background:rgba(245,165,36,.06)}
-.bench{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:36px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:36px}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:12px 0;border-top:1px solid var(--line);color:var(--muted)}
+.list li:first-child{border-top:0}
+.list b{color:var(--text)}
+.yes li:before{content:"✓ ";color:var(--green);font-weight:700}
+.no li:before{content:"✕ ";color:var(--red);font-weight:700}
+/* bench */
 .score{font-family:var(--mono);font-size:56px;font-weight:700;line-height:1;margin:6px 0 10px}
 .score small{font-size:20px;color:var(--dim);font-weight:400}
 .distros{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .distros span{font-family:var(--mono);font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:4px 10px;color:var(--muted)}
-.misses{margin:14px 0 0;padding:0;list-style:none;font-size:15px;color:var(--muted)}
-.misses li{padding:6px 0;border-top:1px solid var(--line)}
-.misses li:first-child{border-top:0}
-.pb{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.pb span{font-family:var(--mono);font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:#C3CAD3}
-.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;margin-top:36px}
-.trust div{border-left:2px solid var(--green);padding-left:16px}
-.trust p{margin:4px 0 0;color:var(--muted);font-size:15px}
+/* playbooks */
+.pbgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:36px}
+.pbgrid h3{font-size:15px;font-family:var(--mono);color:var(--accent);font-weight:600}
+.pbgrid ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+.pbgrid li{margin:4px 0}
+/* table */
+.tbl{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--dim);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.tbl td:first-child{font-family:var(--mono);color:var(--text);white-space:nowrap}
+.tbl td{color:var(--muted)}
+.tblwrap{overflow-x:auto}
+/* faq */
+details{border-top:1px solid var(--line);padding:16px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--accent);font-family:var(--mono)}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);margin:10px 0 0;max-width:760px}
 .oncall{background:var(--bg2)}
 .oncall-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:center}
 .oncall ul{margin:18px 0 0;padding-left:20px;color:var(--muted)}
@@ -97,145 +135,230 @@ footer a{color:var(--muted)}
   <div class="wrap">
     <a class="logo" href="#top" aria-label="onduty home"><span class="dot" aria-hidden="true"></span><span>on<b>duty</b></span></a>
     <nav aria-label="Main">
+      <a href="#examples">Examples</a>
+      <a href="#when">When to use</a>
       <a href="#how">How it works</a>
-      <a href="#benchmark">Benchmark</a>
-      <a href="#playbooks">Playbooks</a>
-      <a href="#oncall">On call</a>
+      <a href="#faq">FAQ</a>
       <a class="btn btn-ghost" href="https://github.com/opsonduty/onduty">GitHub</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
+
+<!-- HERO -->
 <section class="wrap hero" aria-labelledby="hero-title">
   <div>
-    <p class="eyebrow">Open source · Apache-2.0</p>
-    <h1 id="hero-title">A senior sysadmin on call for every Linux box.</h1>
-    <p class="lead">onduty diagnoses plain Linux servers: VPS, cloud VMs on AWS, Azure and GCP, bare metal, cPanel hosts. No Kubernetes, no observability stack, nothing to install but one binary. It tells you what's wrong, why, and shows the evidence.</p>
+    <p class="eyebrow">Open source · Apache-2.0 · Linux</p>
+    <h1 id="hero-title">Your server is acting up. Find out why in one command.</h1>
+    <p class="lead">Run <code>onduty diagnose</code> on any Linux box (a VPS, a cloud VM, bare metal, a cPanel host) and get what's wrong, the evidence behind it, and what to do next. Like having a senior sysadmin look over your shoulder, without giving anyone access.</p>
     <div class="install">
       <code><span>$ </span>curl -fsSL https://raw.githubusercontent.com/opsonduty/onduty/main/install.sh | sh</code>
-      <button class="copy" type="button" id="copy" aria-label="Copy install command">Copy</button>
+      <button class="copy" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/opsonduty/onduty/main/install.sh | sh" aria-label="Copy install command">Copy</button>
     </div>
     <div class="ctas">
-      <a class="btn btn-primary" href="https://github.com/opsonduty/onduty">Star on GitHub</a>
-      <a class="btn btn-ghost" href="#how">How it works</a>
+      <a class="btn btn-primary" href="#examples">See real examples</a>
+      <a class="btn btn-ghost" href="https://github.com/opsonduty/onduty">Star on GitHub</a>
     </div>
-    <p class="tags">Ubuntu · Debian · AlmaLinux · Rocky · ~10 MB static binary</p>
+    <p class="tags">One ~10 MB binary · read-only · works without AI · Ubuntu, Debian, AlmaLinux, Rocky</p>
   </div>
 
-  <div class="term" role="img" aria-label="Terminal: onduty diagnose finds nginx down because the OOM killer took it, cites evidence and suggests next steps">
-    <div class="term-bar"><i></i><i></i><i></i><span>root@web1 — sat 03:12</span></div>
-    <div class="term-body">
-<div><span class="p">$</span> <span class="w">onduty diagnose</span></div>
-<div><span class="w">onduty</span>  web1 · AlmaLinux 9 · up 3d4h · 2 CPUs</div>
-<div> </div>
-<div><span class="w">2 problems found</span>: 2 critical</div>
-<div> </div>
-<div><span class="crit">1. CRITICAL</span> OOM killer fired 4 times</div>
-<div>   memory.max 64M hit; oom_kill 4  <span class="acc">[E1]</span></div>
-<div><span class="crit">2. CRITICAL</span> nginx installed but not running</div>
-<div>   no nginx process  <span class="acc">[E2]</span></div>
-<div> </div>
-<div><span class="w">Verdict:</span> the OOM kills likely took nginx</div>
-<div>down. Restarting under the same limit will</div>
-<div>probably get it killed again.</div>
-<div> </div>
-<div><span class="p">Next steps (onduty did not run these):</span></div>
-<div>  ps aux --sort=-rss | head</div>
-<div>  cat /sys/fs/cgroup/memory.current</div>
-<div> </div>
-<div><span class="ok">●</span> read-only · secrets masked · 192 words</div>
-    </div>
+  <div class="term" role="img" aria-label="Terminal: onduty finds that the OOM killer took nginx down, cites the evidence and suggests next steps">
+    <div class="term-bar"><i></i><i></i><i></i><span>root@web1 · sat 03:12</span></div>
+<div class="term-body"><span class="p">$</span> <span class="w">onduty diagnose</span>
+web1 · AlmaLinux 9 · up 3d4h · 2 CPUs
+
+<span class="w">2 problems found</span>: 2 critical
+
+<span class="crit">1. CRITICAL</span> OOM killer fired 4 times
+   memory.max 64M reached           <span class="acc">[E1]</span>
+<span class="crit">2. CRITICAL</span> nginx installed, not running
+   no nginx process found           <span class="acc">[E2]</span>
+
+<span class="w">Verdict:</span> the OOM kills most likely took
+nginx down. Restarting it under the same
+limit will probably get it killed again.
+
+<span class="p">Next steps (onduty ran none of these):</span>
+  ps aux --sort=-rss | head
+  cat /sys/fs/cgroup/memory.current
+
+<span class="ok">●</span> read-only · secrets masked</div>
   </div>
 </section>
 
-<section id="why" aria-labelledby="why-title">
+<!-- WHAT YOU GET -->
+<section aria-labelledby="get-title">
   <div class="wrap">
-    <p class="eyebrow">Why</p>
-    <h2 id="why-title">Most AI SRE tools assume Kubernetes.<br>Most servers don't run it.</h2>
-    <p class="lead">The plain Linux box (a VPS, an EC2 instance, a cPanel host) breaks the same ways it always has: full disks, OOM kills, a config typo, an expired cert. onduty reads what's already there and tells you what a senior sysadmin would.</p>
-    <div class="grid">
-      <div class="card"><span class="k">zero setup</span><h3>One binary, nothing else</h3><p>No agents, no database, no Prometheus. It reads /proc, /sys, journald, logs and the usual tools, then exits.</p></div>
-      <div class="card"><span class="k">read-only</span><h3>Looks, never touches</h3><p>Every command runs from an allow-list of read-only operations. Next steps are suggested, never executed.</p></div>
-      <div class="card"><span class="k">evidence</span><h3>No evidence, no claim</h3><p>Every finding cites the command and output behind it. If the LLM cites evidence that doesn't exist, the report says so.</p></div>
-      <div class="card"><span class="k">private</span><h3>Secrets stay on the box</h3><p>Passwords, tokens, keys, and optionally IPs and emails are masked before anything reaches an LLM. Use --offline and nothing leaves at all.</p></div>
-      <div class="card"><span class="k">optional AI</span><h3>Works without an LLM</h3><p>Deterministic playbooks find the facts. The LLM only explains and connects them. Skip it with --no-llm and the report is still complete.</p></div>
-      <div class="card"><span class="k">honest</span><h3>Says what it can't see</h3><p>Not running as root? The report lists every blind spot instead of calling the server healthy.</p></div>
+    <p class="eyebrow">What you get</p>
+    <h2 id="get-title">Three answers, every time.</h2>
+    <p class="lead">Not a dashboard. Not a wall of metrics. A short report that answers the questions you actually have when something is broken.</p>
+    <div class="three">
+      <div class="card"><span class="big">What?</span><h3>What's wrong, ranked</h3><p>Each problem gets a severity and a plain-English title: "nginx installed but not running", "/var/log will be full in 12 minutes", "fail2ban banned your own IP".</p></div>
+      <div class="card"><span class="big">Why?</span><h3>The evidence behind it</h3><p>Every finding cites the exact command or log line it came from, tagged [E1], [E2]. You can check it yourself in seconds. No evidence, no claim.</p></div>
+      <div class="card"><span class="big">Now?</span><h3>What to do next</h3><p>Concrete commands to confirm and fix it, in the right order. onduty suggests them; it never runs them for you.</p></div>
     </div>
   </div>
 </section>
 
+<!-- EXAMPLES -->
+<section id="examples" aria-labelledby="ex-title">
+  <div class="wrap">
+    <p class="eyebrow">Real examples</p>
+    <h2 id="ex-title">What it catches, and what it tells you.</h2>
+    <p class="lead">Each of these is a scenario from onduty's test suite: a container that breaks itself the way production servers do. Pick one.</p>
+
+    <div class="tabs" role="tablist" aria-label="Example scenarios" id="tabs"></div>
+    <div class="scn" id="scn" role="tabpanel" aria-live="polite">
+      <div class="scn-side">
+        <h3 id="scn-title"></h3>
+        <dl>
+          <dt>What you'd see</dt><dd id="scn-symptom"></dd>
+          <dt>What's really going on</dt><dd id="scn-cause"></dd>
+          <dt>Why it's hard by hand</dt><dd id="scn-hard"></dd>
+        </dl>
+      </div>
+      <div>
+        <div class="term">
+          <div class="term-bar"><i></i><i></i><i></i><span id="scn-host"></span></div>
+          <div class="term-body" id="scn-out"></div>
+        </div>
+        <p class="note">Output shortened for this page: real reports include the full evidence excerpts and, with an API key, the AI summary.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHEN -->
+<section id="when" aria-labelledby="when-title">
+  <div class="wrap">
+    <p class="eyebrow">When to use it</p>
+    <h2 id="when-title">Six moments onduty earns its keep.</h2>
+    <div class="uses">
+      <div class="use"><span class="when">at 3am</span><h3>The page woke you up</h3><p>Site down, alerts firing, brain not booted yet. Run it first, read for 30 seconds, start from the right place instead of guessing.</p><pre>onduty diagnose</pre></div>
+      <div class="use"><span class="when">day one</span><h3>You inherited a server</h3><p>New client, new job, a box nobody documented. Get a health check before you touch anything: what's already broken, filling up or about to expire.</p><pre>onduty diagnose -f markdown -o health.md</pre></div>
+      <div class="use"><span class="when">after a change</span><h3>You just deployed or upgraded</h3><p>A config edit, a package upgrade, a reboot. Make sure every service came back and nothing new is complaining.</p><pre>onduty diagnose --no-llm</pre></div>
+      <div class="use"><span class="when">every night</span><h3>Scheduled health check</h3><p>Run it from cron, get JSON, alert only when there's a finding. Catches the cert that expires next week and the disk that fills by Friday.</p><pre>0 6 * * * onduty diagnose --no-llm -f json -o /var/log/onduty.json</pre></div>
+      <div class="use"><span class="when">support ticket</span><h3>"My site is slow"</h3><p>Hosting support and MSPs: attach a report to the ticket instead of a back-and-forth. The customer can run it themselves without giving you access.</p><pre>onduty diagnose -f markdown</pre></div>
+      <div class="use"><span class="when">air-gapped</span><h3>Nothing may leave the box</h3><p>Regulated or isolated environments. Deterministic checks only, no AI call, no DNS query, no network traffic at all.</p><pre>onduty diagnose --offline</pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
 <section id="how" aria-labelledby="how-title">
   <div class="wrap">
     <p class="eyebrow">How it works</p>
-    <h2 id="how-title">Facts first, LLM second.</h2>
+    <h2 id="how-title">Facts first. AI second, and optional.</h2>
     <div class="flow">
-      <div class="step"><h3>Collect</h3><p>Read-only snapshot: processes, memory, disks, services, certs, logs, kernel events.</p></div>
-      <div class="step"><h3>Playbooks</h3><p>Deterministic checks turn raw facts into findings, each with evidence IDs.</p></div>
-      <div class="step"><h3>Mask</h3><p>Secrets and personal data are replaced with stable placeholders.</p></div>
-      <div class="step hl"><h3>Explain</h3><p>Optional LLM writes the verdict, the cause chain and the next three steps.</p></div>
+      <div class="step"><h3>Collect</h3><p>A read-only snapshot: processes, memory and cgroups, disks and inodes, services, ports, certificates, cron, logs, kernel events. Disk usage is sampled twice to measure how fast it's filling.</p></div>
+      <div class="step"><h3>Check</h3><p>Deterministic playbooks turn raw facts into findings. Same input, same answer, every time. Each finding keeps its evidence.</p></div>
+      <div class="step"><h3>Mask</h3><p>Passwords, tokens, keys and connection strings are replaced with placeholders. IPs, emails and the hostname optionally too.</p></div>
+      <div class="step hl"><h3>Explain</h3><p>Optional: an LLM writes the verdict, the cause chain and the next three steps, citing only evidence that exists.</p></div>
     </div>
-  </div>
-</section>
-
-<section id="benchmark" aria-labelledby="bench-title">
-  <div class="wrap">
-    <p class="eyebrow">Benchmark</p>
-    <h2 id="bench-title">Tested against broken servers. Blind.</h2>
-    <p class="lead">Every scenario is a container that breaks itself the way real servers do. A healthy one must produce zero findings. The blind set was written separately and is never used to tune onduty.</p>
-    <div class="bench">
+    <div class="cols">
       <div class="card">
-        <span class="k">regular set</span>
-        <div class="score">23<small>/23</small></div>
-        <p>Scenarios used during development, run as root, including a healthy box with noisy logs that must report nothing.</p>
-        <div class="distros"><span>ubuntu:24.04</span><span>debian:12</span><span>almalinux:9</span><span>rockylinux:9</span></div>
+        <span class="k">it does</span>
+        <ul class="list yes">
+          <li><b>Read</b> /proc, /sys, journald, log files and config files</li>
+          <li><b>Run allow-listed, read-only commands</b> like ss, df, systemctl status, chronyc tracking</li>
+          <li><b>Tell you what it couldn't see</b> when not run as root</li>
+          <li><b>Send one DNS query</b> per configured resolver, unless --offline</li>
+          <li><b>Call the LLM</b> only with your own API key, only with masked data</li>
+        </ul>
       </div>
       <div class="card">
-        <span class="k">blind holdout</span>
-        <div class="score">10<small>/12</small></div>
-        <p>Hosting-support failures onduty never saw during development. Same score on all four distros. Still missed:</p>
-        <ul class="misses">
-          <li class="mono">cron-backup-silent</li>
-          <li class="mono">memory-thrashing</li>
+        <span class="k">it never does</span>
+        <ul class="list no">
+          <li><b>Write, restart, kill or delete</b> anything</li>
+          <li><b>Install agents</b> or leave a daemon running</li>
+          <li><b>Phone home.</b> No telemetry, no account</li>
+          <li><b>Send secrets</b> to an AI provider</li>
+          <li><b>Call a box healthy</b> when it simply couldn't look</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
+<!-- BENCHMARK -->
+<section id="benchmark" aria-labelledby="bench-title">
+  <div class="wrap">
+    <p class="eyebrow">Tested, not promised</p>
+    <h2 id="bench-title">Measured against servers that break themselves.</h2>
+    <p class="lead">Every check has a scenario: a container that reproduces the failure on four distros. A healthy box with noisy logs must report nothing. A separate blind set, written apart and never used for tuning, keeps the score honest.</p>
+    <div class="three">
+      <div class="card"><span class="k">regular set, as root</span><div class="score">23<small>/23</small></div><p>Including a healthy server that must produce zero findings.</p><div class="distros"><span>ubuntu:24.04</span><span>debian:12</span><span>almalinux:9</span><span>rockylinux:9</span></div></div>
+      <div class="card"><span class="k">as a normal user</span><div class="score">19–20<small>/23</small></div><p>Every miss is a file only root can read, and the report says so instead of guessing.</p></div>
+      <div class="card"><span class="k">blind holdout</span><div class="score">10<small>/12</small></div><p>Still missed, and listed openly: a cron backup failing silently, memory thrashing without swap.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAYBOOKS -->
 <section id="playbooks" aria-labelledby="pb-title">
   <div class="wrap">
-    <p class="eyebrow">Playbooks</p>
-    <h2 id="pb-title">The problems that page you at 3am.</h2>
-    <div class="pb">
-      <span>disk-full</span><span>disk-filling</span><span>inodes</span><span>oom-kill</span><span>runaway-cpu</span><span>service-down</span><span>port-held-by</span><span>ssl-expiring</span><span>mysql-too-many-connections</span><span>php-fpm-pool-exhausted</span><span>mail-queue-stuck</span><span>dns-resolver-broken</span><span>fail2ban-banning-admin</span><span>cron-silent-failure</span><span>pkg-manager-lock-stuck</span><span>webroot-permissions</span><span>zombie-processes</span><span>time-drift</span>
+    <p class="eyebrow">Coverage</p>
+    <h2 id="pb-title">The problems that actually page people.</h2>
+    <div class="pbgrid">
+      <div><h3>disk &amp; storage</h3><ul><li>Disk full</li><li>Disk filling fast, with the file and process writing it</li><li>Inodes exhausted</li></ul></div>
+      <div><h3>memory &amp; cpu</h3><ul><li>OOM kills, cgroup or host</li><li>Runaway CPU process</li><li>Zombie processes and the parent not reaping them</li></ul></div>
+      <div><h3>services &amp; web</h3><ul><li>Service installed but not running, with the config line that broke it</li><li>Port already held, and by which process</li><li>PHP-FPM pool exhausted, with the slow script</li><li>MySQL out of connections</li><li>Web root permissions causing 403s</li></ul></div>
+      <div><h3>security &amp; access</h3><ul><li>fail2ban banning the admin</li><li>TLS certificate expiring or expired</li></ul></div>
+      <div><h3>network &amp; time</h3><ul><li>DNS resolver broken (and not just "no route")</li><li>Clock drift, NTP not synchronised</li><li>Mail queue stuck (Postfix, Exim)</li></ul></div>
+      <div><h3>jobs &amp; packages</h3><ul><li>Cron job failing silently</li><li>Package manager lock held by a stuck process</li></ul></div>
     </div>
-    <p style="margin-top:22px;color:var(--muted)">Playbooks are plain YAML. <a href="https://github.com/opsonduty/onduty/blob/main/CONTRIBUTING.md">Add one with a scenario</a> and it runs in the benchmark on every distro.</p>
+    <p class="note" style="font-size:15px;margin-top:24px">Playbooks are plain YAML. <a href="https://github.com/opsonduty/onduty/blob/main/CONTRIBUTING.md">Add one with a scenario</a> and it runs in the benchmark on every distro.</p>
   </div>
 </section>
 
-<section id="roadmap" aria-labelledby="rm-title">
+<!-- USAGE -->
+<section id="usage" aria-labelledby="use-title">
   <div class="wrap">
-    <p class="eyebrow">Roadmap</p>
-    <h2 id="rm-title">From diagnosis to safe fixes.</h2>
-    <div class="trust">
-      <div><h3>Now</h3><p>Read-only diagnosis, 18 playbooks, Anthropic LLM, offline mode.</p></div>
-      <div><h3>Safe fixes</h3><p>Every fix is a diff with dry-run, config snapshot, your approval and auto-rollback.</p></div>
-      <div><h3>Night Watch</h3><p>Runs in the background, investigates at 3am, sends you a summary with an Approve button.</p></div>
-      <div><h3>Fleet</h3><p>Many servers over SSH, server memory, postmortems, MCP, local models.</p></div>
+    <p class="eyebrow">Usage</p>
+    <h2 id="use-title">Everything you need to know to run it.</h2>
+    <div class="tblwrap">
+    <table class="tbl">
+      <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>onduty diagnose</td><td>Full check. Adds an AI summary if ANTHROPIC_API_KEY is set.</td></tr>
+        <tr><td>--no-llm</td><td>Playbooks only. The report is still complete.</td></tr>
+        <tr><td>--offline</td><td>No network at all: skips DNS queries and the AI call.</td></tr>
+        <tr><td>-f json | markdown</td><td>Machine-readable output for cron and alerts, or Markdown for tickets.</td></tr>
+        <tr><td>-o report.md</td><td>Write the report to a file.</td></tr>
+        <tr><td>--model …</td><td>Pick the model for the summary (default: Claude Sonnet).</td></tr>
+        <tr><td>sudo onduty diagnose</td><td>Full visibility. Without root it still works and lists what it couldn't see.</td></tr>
+      </tbody>
+    </table>
     </div>
   </div>
 </section>
 
+<!-- FAQ -->
+<section id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <p class="eyebrow">FAQ</p>
+    <h2 id="faq-title">Questions sysadmins ask first.</h2>
+    <details><summary>Will it change anything on my server?</summary><p>No. It runs a fixed allow-list of read-only commands and reads files. It never writes, restarts, kills or installs anything. Suggested commands are printed for you to run, if you choose to.</p></details>
+    <details><summary>Do I need root?</summary><p>No, but you'll see more with it. Some logs and other users' processes are root-only. Without root, onduty reports what it found and lists exactly what it couldn't read, so a gap is never mistaken for a healthy server.</p></details>
+    <details><summary>What does the AI see, and is it required?</summary><p>It's optional. Without an API key, or with --no-llm, you get the full playbook report. With a key, only the findings and their evidence are sent, after secrets are masked. You use your own Anthropic key, so you control the account and the cost.</p></details>
+    <details><summary>Does it need internet access?</summary><p>Only for the optional AI summary and the DNS check. With --offline nothing leaves the machine.</p></details>
+    <details><summary>Does it work in containers or on Kubernetes?</summary><p>It runs inside containers and understands cgroup memory limits, which is how it tests itself. But it's built for the server itself, not for cluster-wide Kubernetes troubleshooting. Tools like K8sGPT and HolmesGPT are better there.</p></details>
+    <details><summary>Which distributions are supported?</summary><p>Tested on Ubuntu 24.04, Debian 12, AlmaLinux 9 and Rocky Linux 9, on amd64 and arm64. Other systemd or non-systemd Linux distributions usually work; report what doesn't.</p></details>
+    <details><summary>Can it fix things for me?</summary><p>Not yet. Safe fixes are next on the roadmap: every fix as a diff, with dry-run, a config snapshot, your explicit approval and automatic rollback if a health check fails.</p></details>
+  </div>
+</section>
+
+<!-- OPS ON DUTY -->
 <section id="oncall" class="oncall" aria-labelledby="oc-title">
   <div class="wrap oncall-box">
     <div>
       <p class="eyebrow">Ops on Duty</p>
-      <h2 id="oc-title">Want a human on call too?</h2>
-      <p class="lead">onduty is free and always will be. If you'd rather not be the one reading the report at 3am, Ops on Duty pairs onduty with a senior Linux and cloud engineer who answers for the fix.</p>
+      <h2 id="oc-title">Rather not be the one reading the report at 3am?</h2>
+      <p class="lead">onduty is free and always will be. Ops on Duty pairs it with a senior Linux and cloud engineer who is on call for your servers and answers for the fix.</p>
       <ul>
         <li>onduty watches your servers and prepares the diagnosis</li>
-        <li>A human reviews, approves and applies the fix</li>
+        <li>A human reviews it, approves the fix and applies it</li>
         <li>Nights, weekends and holidays covered</li>
       </ul>
     </div>
@@ -251,18 +374,76 @@ footer a{color:var(--muted)}
 <footer>
   <div class="wrap">
     <span><span class="mono">onduty</span> · Apache-2.0 · by <a href="https://github.com/opsonduty">Ops on Duty</a></span>
-    <span><a href="https://github.com/opsonduty/onduty">GitHub</a> · <a href="https://github.com/opsonduty/onduty/blob/main/SECURITY.md">Security</a></span>
+    <span><a href="https://github.com/opsonduty/onduty">GitHub</a> · <a href="https://github.com/opsonduty/onduty/blob/main/SECURITY.md">Security</a> · <a href="mailto:ricardo@martins.id">Contact</a></span>
   </div>
 </footer>
 
 <script>
 (function(){
-  var b=document.getElementById('copy');
-  b.addEventListener('click',function(){
-    var t='curl -fsSL https://raw.githubusercontent.com/opsonduty/onduty/main/install.sh | sh';
-    var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)};
-    if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.getAttribute('data-copy');
+      if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)},function(){})}
+    });
   });
+
+  var S=[
+   {id:'nginx',tab:'nginx won\'t start',title:'A typo took the site down',host:'root@web1 · after a config edit',
+    symptom:'The site returns "connection refused". systemctl says nginx failed. Someone edited a config on Friday.',
+    cause:'An unknown directive in /etc/nginx/conf.d/shop.conf, line 4. nginx refuses to start.',
+    hard:'systemd\'s own "Failed to start" line is the loudest thing in the journal and says nothing useful. The real error is one line above it, in nginx\'s log.',
+    out:'<span class="p">$</span> <span class="w">onduty diagnose</span>\n\n<span class="crit">CRITICAL</span> nginx installed but not running\n  Last error: [emerg] unknown directive\n  "locaton" in /etc/nginx/conf.d/shop.conf:4\n  <span class="acc">[E1]</span> /proc: no nginx process\n  <span class="acc">[E2]</span> /var/log/nginx/error.log\n\n<span class="p">Next steps:</span>\n  sudo nginx -t\n  fix line 4, then: sudo systemctl start nginx'},
+   {id:'disk',tab:'disk filling fast',title:'The disk will be full before you finish your coffee',host:'root@app1 · 94% and climbing',
+    symptom:'Writes start failing intermittently. df shows 94%, which "isn't 100% yet".',
+    cause:'A debug log is growing at about 5 MB/s. At that rate /var/log is full in minutes, not days.',
+    hard:'A percentage doesn\'t tell you speed. Finding which file is growing, and which process is writing it, takes several commands under pressure.',
+    out:'<span class="p">$</span> <span class="w">onduty diagnose</span>\n\n<span class="crit">CRITICAL</span> /var/log is filling fast\n  94% used, growing ~5 MB/s\n  full in about 2 minutes\n  growing file: /var/log/app/debug.log\n  written by: app-worker (pid 812)\n  <span class="acc">[E1]</span> statfs, 2 samples 5s apart\n  <span class="acc">[E2]</span> /proc/812/fd\n\n<span class="p">Next steps:</span>\n  check why debug logging is on\n  truncate (not delete) the open file'},
+   {id:'oom',tab:'OOM killed nginx',title:'Something ate the memory, nginx paid for it',host:'root@web1 · inside a 64 MB limit',
+    symptom:'nginx is down and its log says nothing about why. Restarting it works, then it dies again.',
+    cause:'A report job keeps hitting the cgroup memory limit. The OOM killer picks nginx first.',
+    hard:'The process that died isn\'t the one causing it, and the only trace is in the kernel log or cgroup counters.',
+    out:'<span class="p">$</span> <span class="w">onduty diagnose</span>\n\n<span class="crit">CRITICAL</span> OOM killer fired 4 times\n  memory.max 64M, oom_kill 4  <span class="acc">[E1]</span>\n<span class="crit">CRITICAL</span> nginx installed, not running\n  no nginx process            <span class="acc">[E2]</span>\n\n<span class="w">Verdict:</span> the OOM kills most likely took\nnginx down. Restarting under the same\nlimit will probably get it killed again.'},
+   {id:'php',tab:'PHP-FPM pool full',title:'"The site is slow" means every worker is stuck',host:'root@shop1 · 502s under light load',
+    symptom:'Pages hang, then 502/504. Server load looks low, so nobody suspects the server.',
+    cause:'PHP-FPM hit pm.max_children. Every worker is stuck in the same slow checkout script.',
+    hard:'The warning is buried in the FPM log, and the slow script is only named in the slowlog, if it\'s even enabled.',
+    out:'<span class="p">$</span> <span class="w">onduty diagnose</span>\n\n<span class="crit">CRITICAL</span> PHP-FPM pool "www" exhausted\n  reached pm.max_children = 5\n  stuck script: /var/www/shop/checkout.php\n  <span class="acc">[E1]</span> php-fpm.log: max_children warning\n  <span class="acc">[E2]</span> "executing too slow" x 14\n\n<span class="p">Next steps:</span>\n  find why checkout.php blocks (DB? API?)\n  raise max_children only if RAM allows'},
+   {id:'f2b',tab:'locked yourself out',title:'fail2ban banned the admin',host:'root@vps1 · via console',
+    symptom:'SSH times out from the office. It works from your phone hotspot. Nothing is "down".',
+    cause:'A script retried an old password, and fail2ban banned the admin\'s own IP. ignoreip doesn\'t cover it.',
+    hard:'It looks like a network problem. The answer is in the ban list, cross-checked against who normally logs in.',
+    out:'<span class="p">$</span> <span class="w">onduty diagnose</span>\n\n<span class="warn">WARNING</span> fail2ban banned a known admin IP\n  198.51.100.7 banned in jail sshd\n  same IP had successful logins as admin\n  not covered by ignoreip\n  <span class="acc">[E1]</span> fail2ban-client status sshd\n  <span class="acc">[E2]</span> auth log: Accepted publickey\n\n<span class="p">Next steps:</span>\n  fail2ban-client set sshd unbanip 198.51.100.7\n  add it to ignoreip'},
+   {id:'cert',tab:'cert expiring',title:'Renewal has been failing quietly',host:'root@api1 · nothing looks wrong yet',
+    symptom:'Nothing, yet. In 5 days browsers will show a security warning and the API clients will fail.',
+    cause:'The certificate for api.example.test expires in 5 days. The other site on the same box is fine.',
+    hard:'Nothing alerts until it\'s too late, and a box with several sites needs every certificate checked, not just one.',
+    out:'<span class="p">$</span> <span class="w">onduty diagnose</span>\n\n<span class="warn">WARNING</span> TLS certificate expiring soon\n  api.example.test expires in 5 days\n  /etc/ssl/api/fullchain.pem\n  <span class="acc">[E1]</span> nginx conf: ssl_certificate\n  <span class="acc">[E2]</span> x509 NotAfter\n\n<span class="ok">ok</span> www.example.test: 200 days left\n\n<span class="p">Next steps:</span>\n  run the renewal by hand, read its error'}
+  ];
+
+  var tabs=document.getElementById('tabs');
+  function show(i){
+    var s=S[i];
+    document.getElementById('scn-title').textContent=s.title;
+    document.getElementById('scn-symptom').textContent=s.symptom;
+    document.getElementById('scn-cause').textContent=s.cause;
+    document.getElementById('scn-hard').textContent=s.hard;
+    document.getElementById('scn-host').textContent=s.host;
+    document.getElementById('scn-out').innerHTML=s.out;
+    Array.prototype.forEach.call(tabs.children,function(b,j){b.setAttribute('aria-selected',j===i?'true':'false');b.tabIndex=j===i?0:-1});
+  }
+  S.forEach(function(s,i){
+    var b=document.createElement('button');
+    b.type='button';b.className='tab';b.setAttribute('role','tab');b.textContent=s.tab;
+    b.addEventListener('click',function(){show(i)});
+    b.addEventListener('keydown',function(e){
+      var n=null;
+      if(e.key==='ArrowRight')n=(i+1)%S.length;
+      if(e.key==='ArrowLeft')n=(i-1+S.length)%S.length;
+      if(n!==null){e.preventDefault();show(n);tabs.children[n].focus()}
+    });
+    tabs.appendChild(b);
+  });
+  show(0);
 })();
 </script>
 </body>
