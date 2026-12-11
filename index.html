@@ -174,8 +174,9 @@ footer a{color:var(--muted)}
     <h1 id="hero-title">Your server is acting up. Find out why in one command.</h1>
     <p class="lead">Run <code>onduty diagnose</code> on any Linux box (a VPS, a cloud VM, bare metal, a cPanel host) and get what's wrong, the evidence behind it, and what to do next. Like having a senior sysadmin look over your shoulder, without giving anyone access.</p>
     <div class="install">
-      <code><span>$ </span>curl -fsSL https://raw.githubusercontent.com/opsonduty/onduty/main/install.sh | sh</code>
-      <button class="copy" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/opsonduty/onduty/main/install.sh | sh" aria-label="Copy install command">Copy</button>
+      <code><span>$ </span>curl -fsSL https://raw.githubusercontent.com/opsonduty/onduty/main/install.sh | sudo sh
+<span>$ </span>sudo onduty diagnose</code>
+      <button class="copy" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/opsonduty/onduty/main/install.sh | sudo sh" aria-label="Copy install command">Copy</button>
     </div>
     <div class="ctas">
       <a class="btn btn-primary" href="#examples">See real examples</a>
@@ -259,7 +260,8 @@ the same limit will probably get it killed.
       <div class="use"><span class="when">at 3am</span><h3>The page woke you up</h3><p>Site down, alerts firing, brain not booted yet. Run it first, read for 30 seconds, start from the right place instead of guessing.</p><pre>onduty diagnose</pre></div>
       <div class="use"><span class="when">day one</span><h3>You inherited a server</h3><p>New client, new job, a box nobody documented. Get a health check before you touch anything: what's already broken, filling up or about to expire.</p><pre>onduty diagnose -f markdown -o health.md</pre></div>
       <div class="use"><span class="when">after a change</span><h3>You just deployed or upgraded</h3><p>A config edit, a package upgrade, a reboot. Make sure every service came back and nothing new is complaining.</p><pre>onduty diagnose --no-llm</pre></div>
-      <div class="use"><span class="when">every night</span><h3>Scheduled health check</h3><p>Run it from cron, get JSON, alert only when there's a finding. Catches the cert that expires next week and the disk that fills by Friday.</p><pre>0 6 * * * onduty diagnose --no-llm -f json -o /var/log/onduty.json</pre></div>
+      <div class="use"><span class="when">every night</span><h3>Scheduled health check</h3><p>Run it from cron, get JSON, alert only when there's a finding. Catches the cert that expires next week and the disk that fills by Friday.</p><pre># root's crontab
+0 6 * * * /usr/local/bin/onduty diagnose --no-llm -f json -o /var/log/onduty.json</pre></div>
       <div class="use"><span class="when">support ticket</span><h3>"My site is slow"</h3><p>Hosting support and MSPs: attach a report to the ticket instead of a back-and-forth. The customer can run it themselves without giving you access.</p><pre>onduty diagnose -f markdown</pre></div>
       <div class="use"><span class="when">air-gapped</span><h3>Nothing may leave the box</h3><p>Regulated or isolated environments. Deterministic checks only, no AI call, no DNS query, no network traffic at all.</p><pre>onduty diagnose --offline</pre></div>
     </div>
@@ -377,7 +379,7 @@ sudo -E onduty diagnose</pre></div>
 <pre>for h in web1 web2 db1; do
   ssh "$h" 'sudo onduty diagnose --no-llm -f markdown' > "$h.md"
 done</pre></div>
-      <div class="recipe"><h3>Nightly check that only speaks up when needed</h3><p>JSON plus jq: mail the report only if there's at least one finding.</p>
+      <div class="recipe"><h3>Nightly check that only speaks up when needed</h3><p>JSON plus jq, from root's crontab: mail the report only if there's at least one finding.</p>
 <pre>onduty diagnose --no-llm -f json -o /var/log/onduty.json
 jq -e '.findings | length > 0' /var/log/onduty.json \
   && onduty diagnose --no-llm -f markdown \
