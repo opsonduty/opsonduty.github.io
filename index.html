@@ -216,7 +216,7 @@ the same limit will probably get it killed.
     <h2 id="get-title">Three answers, every time.</h2>
     <p class="lead">Not a dashboard. Not a wall of metrics. A short report that answers the questions you actually have when something is broken.</p>
     <div class="three">
-      <div class="card"><span class="big">What?</span><h3>What's wrong, ranked</h3><p>Each problem gets a severity and a plain-English title: "nginx installed but not running", "/data will be full in about 17 minutes", "fail2ban banned your own IP".</p></div>
+      <div class="card"><span class="big">What?</span><h3>What's wrong, ranked</h3><p>Each problem gets a severity and a plain-English title: "nginx installed but not running", "/data will be full in about 20 minutes", "fail2ban banned your own IP".</p></div>
       <div class="card"><span class="big">Why?</span><h3>The evidence behind it</h3><p>Every finding cites the exact command or log line it came from, tagged [E1], [E2]. You can check it yourself in seconds. No evidence, no claim.</p></div>
       <div class="card"><span class="big">Now?</span><h3>What to do next</h3><p>Concrete commands to confirm and fix it, in the right order. onduty suggests them; it never runs them for you.</p></div>
     </div>
@@ -274,7 +274,7 @@ the same limit will probably get it killed.
     <p class="eyebrow">How it works</p>
     <h2 id="how-title">Facts first. AI second, and optional.</h2>
     <div class="flow">
-      <div class="step"><h3>Collect</h3><p>A read-only snapshot: processes, memory and cgroups, disks and inodes, services, ports, certificates, cron, logs, kernel events. Disk usage is sampled twice to measure how fast it's filling.</p></div>
+      <div class="step"><h3>Collect</h3><p>A read-only snapshot: processes, memory and cgroups, disks and inodes, services, ports, certificates, cron, logs, kernel events. Disk usage is sampled three times to measure how fast it's filling.</p></div>
       <div class="step"><h3>Check</h3><p>Deterministic playbooks turn raw facts into findings. Same input, same answer, every time. Each finding keeps its evidence.</p></div>
       <div class="step"><h3>Mask</h3><p>Passwords, tokens, keys and connection strings are replaced with placeholders. IPs, emails and the hostname optionally too.</p></div>
       <div class="step hl"><h3>Explain</h3><p>Optional: an LLM writes the verdict, the cause chain and the next three steps, citing only evidence that exists.</p></div>
@@ -410,8 +410,8 @@ diff before.txt after.txt</pre></div>
     <h2 id="bench-title">Measured against servers that break themselves.</h2>
     <p class="lead">Every check has a scenario: a container that reproduces the failure on four distros. A healthy box with noisy logs must report nothing. A separate blind set, written apart and never used for tuning, keeps the score honest.</p>
     <div class="three">
-      <div class="card"><span class="k">regular set, as root</span><div class="score">28<small>/28</small></div><p>Including six healthy servers full of everyday noise (old errors in logs, bot traffic, Docker DNS, weekly cron jobs) that must report nothing.</p><div class="distros"><span>ubuntu:24.04</span><span>debian:12</span><span>almalinux:9</span><span>rockylinux:9</span></div></div>
-      <div class="card"><span class="k">as a normal user</span><div class="score">24<small>/28</small></div><p>25 of 28 on AlmaLinux and Rocky. Every miss is a file only root can read, and the report says so instead of guessing.</p></div>
+      <div class="card"><span class="k">regular set, as root</span><div class="score">29<small>/29</small></div><p>Including six healthy servers full of everyday noise (old errors in logs, bot traffic, Docker DNS, weekly cron jobs) that must report nothing.</p><div class="distros"><span>ubuntu:24.04</span><span>debian:12</span><span>almalinux:9</span><span>rockylinux:9</span></div></div>
+      <div class="card"><span class="k">as a normal user</span><div class="score">25<small>/29</small></div><p>26 of 29 on AlmaLinux and Rocky. Every miss is a file only root can read, and the report says so instead of guessing.</p></div>
       <div class="card"><span class="k">blind holdout</span><div class="score">10<small>/12</small></div><p>Still missed, and listed openly: a cron backup failing silently, memory thrashing without swap.</p></div>
     </div>
   </div>
@@ -424,8 +424,8 @@ diff before.txt after.txt</pre></div>
     <h2 id="pb-title">The problems that actually page people.</h2>
     <div class="pbgrid">
       <div><h3>disk &amp; storage</h3><ul><li>Disk full</li><li>Disk filling fast, with the file and process writing it</li><li>Inodes exhausted</li></ul></div>
-      <div><h3>memory &amp; cpu</h3><ul><li>OOM kills, cgroup or host</li><li>Runaway CPU process</li><li>Zombie processes and the parent not reaping them</li></ul></div>
-      <div><h3>services &amp; web</h3><ul><li>Service installed but not running, with the config line that broke it</li><li>Port already held, and by which process</li><li>PHP-FPM pool exhausted (names the slow script when the slowlog has it)</li><li>MySQL out of connections</li><li>Web root permissions causing 403s</li></ul></div>
+      <div><h3>memory &amp; cpu</h3><ul><li>OOM kills on the host or inside a container</li><li>High load</li><li>Runaway CPU process</li><li>Zombie processes and the parent not reaping them</li></ul></div>
+      <div><h3>services &amp; web</h3><ul><li>Service installed but not running, with the config line that broke it</li><li>Failed systemd units</li><li>Port already held, and by which process</li><li>PHP-FPM pool exhausted (names the slow script when the slowlog has it)</li><li>MySQL out of connections</li><li>Web root permissions causing 403s</li></ul></div>
       <div><h3>security &amp; access</h3><ul><li>fail2ban banning the admin</li><li>TLS certificate expiring or expired</li></ul></div>
       <div><h3>network &amp; time</h3><ul><li>DNS resolver broken (and not just "no route")</li><li>Clock drift, NTP not synchronised</li><li>Mail queue stuck (Postfix, Exim)</li></ul></div>
       <div><h3>jobs &amp; packages</h3><ul><li>Cron job failing silently</li><li>Package manager lock held by a stuck process</li></ul></div>
@@ -493,11 +493,11 @@ diff before.txt after.txt</pre></div>
     cause:'An unknown directive ("locaton") in /etc/nginx/conf.d/shop.conf, line 4. nginx refuses to start.',
     hard:'On systemd hosts the loudest line in the journal is "Failed to start nginx.service", which says nothing useful. The real error is nginx\'s own [emerg] line, and that is the one onduty shows.',
     out:'1 problem found: 1 critical, 0 warning, 0 info.\n\n<span class="crit">1. CRITICAL</span> Service installed but not running\n   nginx is installed (/usr/sbin/nginx) but not\n   running. Last error: [emerg] unknown directive\n   "locaton" in /etc/nginx/conf.d/shop.conf:4\n\n   <span class="p">Next steps (suggestions; nothing was run)</span>\n   1) Validate the config: sudo nginx -t\n   2) Check how it is started on this box\n   3) Fix the cause, then start it\n\n   <span class="w">Evidence</span>\n   <span class="acc">[E1]</span> /proc/*/comm\n        no process named nginx is running\n   <span class="acc">[E2]</span> /var/log/nginx/error.log\n        [emerg] unknown directive "locaton" in\n        /etc/nginx/conf.d/shop.conf:4'},
-   {id:'disk',tab:'disk filling fast',title:'Only 11% full, and in trouble anyway',host:'root@app1 · nothing has failed yet',
-    symptom:'Nothing, yet. df says /data is 11% full, so nobody is worried.',
-    cause:'A worker left debug logging on. The log grows almost 1 MB per second, so /data is full in about 17 minutes.',
+   {id:'disk',tab:'disk filling fast',title:'Only 6% full, and in trouble anyway',host:'root@app1 · nothing has failed yet',
+    symptom:'Nothing, yet. df says /data is 6% full, so nobody is worried.',
+    cause:'A worker left debug logging on. The log grows about 800 KB per second, so /data is full in about 20 minutes.',
     hard:'A usage percentage says nothing about speed. Finding which file is growing, and which process holds it open, takes several commands. And deleting it with rm doesn\'t free the space.',
-    out:'1 problem found: 0 critical, 1 warning, 0 info.\n\n<span class="warn">1. WARNING</span>  Filesystem filling up fast\n   /data is 11% full and growing 916K/s: at this\n   rate its 918M free will be gone in about 17m5s.\n   Largest file being written:\n   /data/logs/worker-debug.log (67M, open in\n   worker, pid 13)\n\n   <span class="p">Next steps (suggestions; nothing was run)</span>\n   1) Confirm it is still growing (ls -l, twice)\n   2) See who writes it: sudo lsof +D /data\n   3) Stop the cause first. Truncate a log held\n      open with : > file, not rm\n\n   <span class="w">Evidence</span>\n   <span class="acc">[E2]</span> statfs(/data) sampled twice, 5.0s apart\n        used 102M -> 106M (+4.5M in 5.0s)\n   <span class="acc">[E3]</span> /proc/*/fd and a metadata walk of /data\n        67M /data/logs/worker-debug.log\n        held open by worker (pid 13)'},
+    out:'1 problem found: 0 critical, 1 warning, 0 info.\n\n<span class="warn">1. WARNING</span>  Filesystem filling up fast\n   /data is 6% full and growing 819K/s: at this\n   rate its 971M free will be gone in about\n   20m13s. Largest file being written:\n   /data/logs/worker-debug.log (13M, open in\n   worker, pid 13)\n\n   <span class="p">Next steps (suggestions; nothing was run)</span>\n   1) Confirm it is still growing (ls -l, twice)\n   2) See who writes it: sudo lsof +D /data\n   3) Stop the cause first. Truncate a log held\n      open with : > file, not rm\n\n   <span class="w">Evidence</span>\n   <span class="acc">[E2]</span> statfs(/data) sampled 3 times over 5.0s\n        used 48M -> 50M -> 53M, grew in every\n        interval: full in about 20m13s\n   <span class="acc">[E3]</span> /proc/*/fd and a metadata walk of /data\n        13M /data/logs/worker-debug.log\n        held open by worker (pid 13)'},
    {id:'oom',tab:'OOM killed nginx',title:'Something ate the memory, nginx paid for it',host:'root@web1 · inside a 64 MB limit',
     symptom:'nginx is down and its own log only says a worker "exited on signal 9". Restart it and it dies again.',
     cause:'A report job keeps hitting the 64 MB memory limit. The OOM killer took nginx down with it.',
