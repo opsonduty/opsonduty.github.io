@@ -45,7 +45,19 @@ h1{font-size:clamp(36px,6vw,58px);line-height:1.06;letter-spacing:-.02em;margin:
 h2{font-size:clamp(28px,4vw,38px);letter-spacing:-.01em;line-height:1.15;margin:0 0 14px}
 h3{font-size:19px;margin:0 0 8px;line-height:1.3}
 .lead{font-size:19px;color:var(--muted);max-width:660px;margin:18px 0 0}
-.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:48px;align-items:center;padding:64px 0 88px;border-top:0}
+.hero{padding:72px 0 40px;border-top:0}
+.hero>div{max-width:820px}
+.proof{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.proof span{font-family:var(--mono);font-size:12.5px;border:1px solid var(--line2);border-radius:999px;padding:5px 12px;color:var(--muted)}
+.proof b{color:var(--green);font-weight:600}
+.demo{padding:0 0 88px;border-top:0}
+.demo figure{margin:0;background:#1E1E2E;border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+.demo img{display:block;width:100%;height:auto}
+.demo figcaption{background:var(--card);border-top:1px solid var(--line2);padding:12px 18px;font-size:14px;color:var(--dim)}
+.notyet{margin-top:28px;border:1px dashed var(--line2);border-radius:12px;padding:22px 26px}
+.notyet h3{font-size:15px;font-family:var(--mono);color:var(--dim);font-weight:600}
+.notyet ul{columns:2 260px;margin:10px 0 0;padding-left:18px;color:var(--dim);font-size:15px}
+.notyet li{margin:4px 0;break-inside:avoid}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .install{margin-top:26px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:10px 10px 10px 16px;max-width:640px}
 .install code{flex:1;background:none;border:0;padding:0;font-size:13.5px;white-space:pre-wrap;word-break:break-all;line-height:1.55}
@@ -159,7 +171,7 @@ footer a{color:var(--muted)}
       <a href="#when">When to use</a>
       <a href="#how">How it works</a>
       <a href="#ai">AI summary</a>
-      <a href="#recipes">Recipes</a>
+      <a href="#benchmark">Tested</a>
       <a href="#faq">FAQ</a>
       <a class="btn btn-ghost" href="https://github.com/opsonduty/onduty">GitHub</a>
     </nav>
@@ -183,31 +195,16 @@ footer a{color:var(--muted)}
       <a class="btn btn-primary" href="#examples">See real examples</a>
       <a class="btn btn-ghost" href="https://github.com/opsonduty/onduty">Star on GitHub</a>
     </div>
-    <p class="tags">One ~10 MB binary · read-only · works without AI · any LLM, cloud or local · Debian/Ubuntu and RHEL family · amd64 and arm64</p>
+    <div class="proof"><span><b>39/39</b> scenarios on 4 distros</span><span><b>blind tests</b> published, misses included</span><span>read-only</span><span>any LLM, or none</span><span>one ~10 MB binary</span></div>
   </div>
 
-  <div class="term" role="img" aria-label="Terminal: onduty finds that the OOM killer took nginx down, cites the evidence and suggests next steps">
-    <div class="term-bar"><i></i><i></i><i></i><span>root@web1 · sat 03:12</span></div>
-<div class="term-body"><span class="p">$</span> <span class="w">onduty diagnose</span>
-web1 · AlmaLinux 9 · 2 CPUs
+</section>
 
-2 problems found: 2 critical
-
-<span class="crit">1. CRITICAL</span> Process killed by the OOM killer
-   fired 4 time(s), memory limit 64M  <span class="acc">[E1]</span>
-<span class="crit">2. CRITICAL</span> Service installed but not running
-   no process named nginx is running  <span class="acc">[E2]</span>
-
-<span class="w">AI summary:</span> nginx is down and the OOM
-kills may be the cause. Restarting it under
-the same limit will probably get it killed.
-
-<span class="p">Next steps (suggestions; nothing was run)</span>
-  ps aux --sort=-rss | head -15
-  cat /sys/fs/cgroup/memory.current
-
-<span class="ok">●</span> read-only · secrets masked</div>
-  </div>
+<section class="wrap demo" aria-label="Recording">
+  <figure>
+    <img src="demo.gif" width="1400" height="640" loading="eager" alt="Terminal recording: onduty diagnose on a server where nginx will not start. It reports the service down, quotes the unknown directive in the config file, and the follow-up nginx -t confirms it.">
+    <figcaption>Real recording, nothing staged: <code>onduty diagnose</code> on a box where a typo stopped nginx. Then the first suggested step, run by hand.</figcaption>
+  </figure>
 </section>
 
 <!-- WHAT YOU GET -->
@@ -309,48 +306,19 @@ the same limit will probably get it killed.
 <section id="ai" aria-labelledby="ai-title">
   <div class="wrap">
     <p class="eyebrow">AI summary</p>
-    <h2 id="ai-title">Add an AI summary. Any model, cloud or local.</h2>
-    <p class="lead">The playbooks already give you a complete report. With an LLM, onduty also asks a model to read the findings, connect them and tell you what happened in plain words. Bring any model: Claude, OpenAI, Azure OpenAI, Gemini, Groq, OpenRouter, or one running on your own machine or network with Ollama, vLLM or LM Studio. Every provider gets the same masked report and the same rule: cite the evidence, or the report flags it.</p>
+    <h2 id="ai-title">Add an AI summary. Any model, or none.</h2>
+    <p class="lead">The playbooks already give you a complete report. Add a model and it also connects the findings into one story, in plain words. Every claim must cite evidence; a citation to evidence that doesn't exist is flagged.</p>
     <div class="ai">
       <div>
         <ol class="steps">
-          <li><b>Pick a provider and export its key.</b> Claude Sonnet is the default. A local model needs no key at all.
+          <li><b>Cloud.</b> Claude Sonnet by default. OpenAI, Azure OpenAI, Gemini, Groq and OpenRouter work the same way, each with its own key.
 <pre>export ANTHROPIC_API_KEY=sk-ant-...
 sudo -E onduty diagnose</pre></li>
-          <li><b>Or keep it on your network.</b> Point onduty at Ollama or any OpenAI-compatible server. The report then says <code>LLM: local model at &lt;host&gt;, nothing left your network.</code>
+          <li><b>On your network.</b> Ollama, vLLM, LM Studio or any OpenAI-compatible server. The report says <code>nothing left your network</code>.
 <pre>sudo onduty diagnose --provider ollama --model qwen2.5:7b</pre></li>
-          <li><b>Optional: make it permanent.</b> Put your defaults in <code>~/.config/onduty/config.yaml</code>. Keys always come from the environment, never from the file.
-<div class="cfg"><pre>llm:
-  provider: anthropic   # openai, ollama, azure,
-                        # openrouter, gemini, groq
-  model: claude-sonnet-5-5
-mask:
-  ips: true       # secrets are always masked
-  emails: true</pre></div></li>
+          <li><b>None at all.</b> <code>--no-llm</code> skips the AI. <code>--offline</code> sends nothing anywhere.</li>
         </ol>
-        <table class="models">
-          <thead><tr><th>--provider</th><th>Talks to</th></tr></thead>
-          <tbody>
-            <tr><td>anthropic</td><td>Claude (default). ANTHROPIC_API_KEY.</td></tr>
-            <tr><td>openai</td><td>OpenAI, or any compatible server with --base-url: vLLM, LM Studio, llama.cpp, LiteLLM, your company gateway.</td></tr>
-            <tr><td>ollama</td><td>Ollama on this machine, or elsewhere with --base-url. No key.</td></tr>
-            <tr><td>azure</td><td>Azure OpenAI. --base-url is your resource, --model your deployment. AZURE_OPENAI_API_KEY.</td></tr>
-            <tr><td>gemini<br>groq<br>openrouter</td><td>Their APIs, each with its own key variable.</td></tr>
-            <tr><td>--no-llm</td><td>Skip the AI for this run. The report is still complete.</td></tr>
-            <tr><td>--offline</td><td>No AI and no network at all, local models included.</td></tr>
-          </tbody>
-        </table>
-        <p class="note">Each preset reads only its own key variable, so a key exported for one company is never sent to another.</p>
-        <h3 style="margin-top:28px">Cloud or local: same report, different summary</h3>
-        <table class="models">
-          <thead><tr><th></th><th>Claude Sonnet 5.5</th><th>qwen2.5:3b on Ollama, 2 CPUs</th></tr></thead>
-          <tbody>
-            <tr><td>time</td><td>about 5 s</td><td>25 to 35 s (over 3 min on the first call)</td></tr>
-            <tr><td>cause chain</td><td>every link cited, unproven ones marked "possibly"</td><td>right outline, unproven links not marked</td></tr>
-            <tr><td>next steps</td><td>tied to the evidence</td><td>generic ("restart nginx")</td></tr>
-          </tbody>
-        </table>
-        <p class="note">Same masked report from the oom-took-nginx scenario. Bigger local models and a GPU should do better; they haven't been measured yet. Whatever the model writes, the findings and evidence come from the playbooks, not from the model.</p>
+        <p class="note">Secrets are masked before any model sees the report, cloud or local. Bigger models write better summaries; the findings never depend on the model. <a href="https://github.com/opsonduty/onduty#ai-summary-optional">Providers, config file and a cloud vs local comparison</a>.</p>
       </div>
       <div>
         <div class="summary">
@@ -369,7 +337,7 @@ mask:
             <li>Once memory is understood, start nginx, or raise the limit if 64M is too small. A restart under the same limit will likely be killed again.</li>
           </ol>
         </div>
-        <p class="note">This one is from Claude Sonnet. What any model receives: the findings and their evidence, with passwords, tokens, keys and connection strings replaced by placeholders. It is told to cite evidence IDs, and the report flags any citation to evidence that doesn't exist.</p>
+        <p class="note">From Claude Sonnet, on the oom-took-nginx scenario.</p>
       </div>
     </div>
   </div>
@@ -379,15 +347,8 @@ mask:
 <section id="recipes" aria-labelledby="rec-title">
   <div class="wrap">
     <p class="eyebrow">Recipes</p>
-    <h2 id="rec-title">Copy, paste, adapt.</h2>
+    <h2 id="rec-title">Fits into what you already run.</h2>
     <div class="recipes">
-      <div class="recipe"><h3>Full check with the AI summary</h3><p>Root sees every log. -E keeps your API key in the environment for sudo.</p>
-<pre>export ANTHROPIC_API_KEY=sk-ant-...
-sudo -E onduty diagnose</pre></div>
-      <div class="recipe"><h3>Save a report for a ticket</h3><p>Markdown pastes cleanly into Jira, GitHub, Zendesk or an email.</p>
-<pre>sudo onduty diagnose -f markdown -o /tmp/web1-$(date +%F).md</pre></div>
-      <div class="recipe"><h3>Check a remote server over SSH</h3><p>onduty runs on the remote box; only the report comes back to you.</p>
-<pre>ssh web1 'sudo onduty diagnose --no-llm -f markdown' > web1.md</pre></div>
       <div class="recipe"><h3>Check a few servers in one go</h3><p>One report per host, no agents, nothing left behind.</p>
 <pre>for h in web1 web2 db1; do
   ssh "$h" 'sudo onduty diagnose --no-llm -f markdown' > "$h.md"
@@ -406,20 +367,8 @@ jq -e '.findings | length > 0' /var/log/onduty.json \
 # ... upgrade, reboot, deploy ...
 onduty diagnose --no-llm -f json | jq -r '.findings[].id' | sort > after.txt
 diff before.txt after.txt</pre></div>
-      <div class="recipe"><h3>Use a different model for one run</h3><p>Deeper reasoning for a box with many problems at once.</p>
-<pre>sudo -E onduty diagnose --model claude-opus-5-5</pre></div>
-      <div class="recipe"><h3>A model on your own network</h3><p>Ollama on a GPU box down the hall. The report never leaves your LAN.</p>
-<pre>sudo onduty diagnose --provider ollama \
-  --base-url http://10.0.0.5:11434/v1 --model qwen2.5:14b</pre></div>
-      <div class="recipe"><h3>Your company's Azure OpenAI</h3><p>--model is the deployment name. Only AZURE_OPENAI_API_KEY is read.</p>
-<pre>export AZURE_OPENAI_API_KEY=...
-sudo -E onduty diagnose --provider azure \
-  --base-url https://myco.openai.azure.com --model my-deployment</pre></div>
-      <div class="recipe"><h3>Nothing may leave the machine</h3><p>No AI call, no DNS query. Good for regulated or air-gapped servers.</p>
-<pre>sudo onduty diagnose --offline</pre></div>
-      <div class="recipe"><h3>Run without root</h3><p>It still works, and lists exactly what it couldn't read.</p>
-<pre>onduty diagnose --no-llm</pre></div>
     </div>
+    <p class="note" style="font-size:15px;margin-top:24px">More in the <a href="https://github.com/opsonduty/onduty#readme">README</a>.</p>
   </div>
 </section>
 
@@ -428,14 +377,13 @@ sudo -E onduty diagnose --provider azure \
   <div class="wrap">
     <p class="eyebrow">Tested, not promised</p>
     <h2 id="bench-title">Measured against servers that break themselves.</h2>
-    <p class="lead">Every check has a scenario: a container that reproduces the failure on four distros. A healthy box with noisy logs must report nothing. Two blind sets, written apart and never used for tuning, keep the score honest, and what they catch goes on this page too.</p>
+    <p class="lead">Every check has a scenario: a container that breaks itself the way production servers do, on four distros. Healthy boxes with noisy logs must report nothing. Blind sets, written apart and never used for tuning, keep the score honest.</p>
     <div class="three">
-      <div class="card"><span class="k">regular set, as root</span><div class="score">39<small>/39</small></div><p>Including ten healthy servers full of everyday noise (old errors in logs, bot traffic, Docker DNS, weekly cron jobs, backups, write bursts, a web server disabled on purpose) that must report nothing.</p><div class="distros"><span>ubuntu:24.04</span><span>debian:12</span><span>almalinux:9</span><span>rockylinux:9</span></div></div>
-      <div class="card"><span class="k">as a normal user</span><div class="score">34<small>/39</small></div><p>35 of 39 on AlmaLinux and Rocky. Every miss is a file only root can read, and the report says so instead of guessing.</p></div>
-      <div class="card"><span class="k">blind holdout v1</span><div class="score">12<small>/12</small></div><p>Written by someone who had only read the spec, never the code. Every scenario found on all four distros.</p></div>
+      <div class="card"><span class="k">regular set, as root</span><div class="score">39<small>/39</small></div><p>Ten of them are healthy servers full of everyday noise that must report nothing.</p><div class="distros"><span>ubuntu:24.04</span><span>debian:12</span><span>almalinux:9</span><span>rockylinux:9</span></div></div>
+      <div class="card"><span class="k">as a normal user</span><div class="score">34<small>/39</small></div><p>35 on AlmaLinux and Rocky. Each miss is a file only root can read, and the report says so instead of guessing.</p></div>
+      <div class="card"><span class="k">blind holdout</span><div class="score">12<small>/12</small></div><p>Written from the spec only, never seen during development. A second blind set found nine gaps: they are listed <a href="#playbooks">under coverage</a>.</p></div>
     </div>
-    <div class="card" style="margin-top:18px"><span class="k">blind holdout v2</span><div class="score">2<small>/11</small></div><p>Written by an agent that never saw onduty's code. Its two healthy servers pass, with no false alarm. The nine breakages are problems onduty has no check for yet, so they are the plan for v0.3: host name missing from /etc/hosts, a crashed MariaDB table, nginx out of open files, PHP-FPM socket mismatch, a read-only root filesystem, an SSH key refused over home directory permissions, a TLS name mismatch, uploads over the size limit, and a user at its process limit.</p></div>
-    <p class="note" style="font-size:15px;margin-top:24px">Also run on the userland of Ubuntu 22.04 and 20.04, Debian 11, AlmaLinux 8, Rocky 8 and CentOS 7, and as an arm64 build. <a href="https://github.com/opsonduty/onduty#tested-not-promised">Every table and every miss is in the README.</a></p>
+    <p class="note" style="font-size:15px;margin-top:24px">Also run on Ubuntu 22.04 and 20.04, Debian 11, AlmaLinux 8, Rocky 8, CentOS 7 and arm64. <a href="https://github.com/opsonduty/onduty#tested-not-promised">Every table and every miss</a>.</p>
   </div>
 </section>
 
@@ -451,6 +399,11 @@ sudo -E onduty diagnose --provider azure \
       <div><h3>security &amp; access</h3><ul><li>fail2ban banning the admin</li><li>TLS certificate expiring or expired</li></ul></div>
       <div><h3>network &amp; time</h3><ul><li>DNS resolver broken (and not just "no route")</li><li>Clock drift, NTP not synchronised</li><li>Mail queue stuck (Postfix, Exim)</li></ul></div>
       <div><h3>jobs &amp; packages</h3><ul><li>Cron jobs failing silently: errors in their log, a missing command, backups that stopped or shrank to a few bytes, unread cron mail piling up</li><li>Package manager lock held by a stuck process</li></ul></div>
+    </div>
+    <div class="notyet">
+      <h3>not caught yet · planned for v0.3</h3>
+      <p class="note" style="margin:6px 0 0">Found by a blind test written by an agent that never saw the code (onduty scored 2 of 11 there, with no false alarms).</p>
+      <ul><li>Host name missing from /etc/hosts</li><li>Crashed MariaDB table</li><li>nginx out of open files</li><li>PHP-FPM socket path mismatch</li><li>Root filesystem remounted read-only</li><li>SSH key refused over home directory permissions</li><li>TLS certificate name mismatch</li><li>Uploads over the size limit (413)</li><li>User at its process limit</li></ul>
     </div>
     <p class="note" style="font-size:15px;margin-top:24px">Playbooks are plain YAML. <a href="https://github.com/opsonduty/onduty/blob/main/CONTRIBUTING.md">Add one with a scenario</a> and it runs in the benchmark on every distro.</p>
   </div>
@@ -482,7 +435,7 @@ sudo -E onduty diagnose --provider azure \
       <ul>
         <li>onduty watches your servers and prepares the diagnosis</li>
         <li>A human reviews it, approves the fix and applies it</li>
-        <li>Nights, weekends and holidays covered</li>
+        <li>After hours and weekends, for a small number of clients</li>
       </ul>
     </div>
     <div class="card">
