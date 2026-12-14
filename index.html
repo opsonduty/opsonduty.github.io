@@ -151,10 +151,6 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:"+";color:var(--accent);font-family:var(--mono)}
 details[open] summary:after{content:"-"}
 details p{color:var(--muted);margin:10px 0 0;max-width:760px}
-.oncall{background:var(--bg2)}
-.oncall-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:center}
-.oncall ul{margin:18px 0 0;padding-left:20px;color:var(--muted)}
-.oncall li{margin:6px 0}
 footer{border-top:1px solid var(--line);padding:36px 0;color:var(--dim);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 footer a{color:var(--muted)}
@@ -425,32 +421,12 @@ diff before.txt after.txt</pre></div>
   </div>
 </section>
 
-<!-- OPS ON DUTY -->
-<section id="oncall" class="oncall" aria-labelledby="oc-title">
-  <div class="wrap oncall-box">
-    <div>
-      <p class="eyebrow">Ops on Duty</p>
-      <h2 id="oc-title">Rather not be the one reading the report at 3am?</h2>
-      <p class="lead">onduty is free and always will be. Ops on Duty pairs it with a senior Linux and cloud engineer who is on call for your servers and answers for the fix.</p>
-      <ul>
-        <li>onduty watches your servers and prepares the diagnosis</li>
-        <li>A human reviews it, approves the fix and applies it</li>
-        <li>After hours and weekends, for a small number of clients</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Talk to us</h3>
-      <p>Tell us about your servers and what keeps breaking.</p>
-      <div class="ctas"><a class="btn btn-primary" href="mailto:ricardo@martins.id?subject=Ops%20on%20Duty">Get in touch</a></div>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span><span class="mono">onduty</span> · Apache-2.0 · by <a href="https://github.com/opsonduty">Ops on Duty</a></span>
-    <span><a href="https://github.com/opsonduty/onduty">GitHub</a> · <a href="https://github.com/opsonduty/onduty/blob/main/SECURITY.md">Security</a> · <a href="mailto:ricardo@martins.id">Contact</a></span>
+    <span><span class="mono">onduty</span> · Apache-2.0 · open source</span>
+    <span><a href="https://github.com/opsonduty/onduty">GitHub</a> · <a href="https://github.com/opsonduty/onduty/blob/main/SECURITY.md">Security</a></span>
   </div>
 </footer>
 
